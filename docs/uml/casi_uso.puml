@@ -1,0 +1,47 @@
+@startuml casi_uso
+left to right direction
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #EEF3FA
+  BorderColor #3A5A8C
+}
+skinparam rectangle {
+  BorderColor #333333
+}
+actor "Utente" as U
+actor "Gemini\n(servizio esterno)" as G
+
+rectangle "Sistema: CarrozzerIA" {
+  usecase "Carica foto" as UC1
+  usecase "Rimuovi foto" as UC2
+  usecase "Copri targa" as UC3
+  usecase "Cancella rettangolo" as UC4
+  usecase "Avvia analisi" as UC5
+  usecase "Analizza foto" as UC6
+  usecase "Calcola preventivo" as UC7
+  usecase "Cerca casi simili" as UC8
+  usecase "Conferma caso" as UC9
+  usecase "Inserisci costo effettivo" as UC10
+  usecase "Scarta caso" as UC11
+  usecase "Consulta archivio" as UC12
+  usecase "Elimina caso" as UC13
+}
+
+U --> UC1
+U --> UC3
+U --> UC5
+U --> UC9
+U --> UC11
+U --> UC12
+
+UC2 .> UC1 : <<extend>>\nse la foto è sbagliata
+UC4 .> UC3 : <<extend>>\nse la copertura è sbagliata
+UC5 ..> UC6 : <<include>>
+UC5 ..> UC7 : <<include>>
+UC5 ..> UC8 : <<include>>
+UC10 .> UC9 : <<extend>>\nse il costo reale è noto
+UC13 .> UC12 : <<extend>>\nse l'utente vuole eliminare un caso
+
+UC6 --> G
+@enduml

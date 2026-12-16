@@ -1,0 +1,119 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 70
+skinparam ranksep 70
+hide circle
+hide empty members
+
+class Analisi {
+  - data: Date
+  - totale: Float
+  + caricaFoto(f: Foto [1..5]): void
+  + avviaAnalisi(): Boolean
+  + disegnaRiquadri(): void
+  + calcolaTotale(): Float
+  + conferma(): void
+  + scarta(): void
+}
+
+class Foto {
+  - formato: String
+  - dimensioneMB: Float
+  + controllaFoto(): Boolean
+  + copriArea(x: Integer, y: Integer, larghezza: Integer, altezza: Integer): void
+  + copriAree(): void
+  + ridimensiona(latoMax: Integer): void
+}
+
+class AreaCoperta {
+  - x: Integer
+  - y: Integer
+  - larghezza: Integer
+  - altezza: Integer
+}
+
+class ServizioGemini {
+  - modello: String
+  + analizza(f: Foto, prompt: String): String
+  + controllaFormato(risposta: String): Boolean
+}
+
+class Danno {
+  - parte: String
+  - tipo: String
+  - gravita: String
+  - riquadro: Integer [4]
+  - confidenza: Integer {0..100}
+  - costoStimato: Float
+  - costoEffettivo: Float [0..1]
+  - numeroCasiSimili: Integer
+  - mediaCasiSimili: Float
+  + calcolaCosto(tariffaOraria: Float): Float
+  + isStimabile(): Boolean
+  + confrontaConCasiSimili(casi: CasoConfermato [0..*]): Float
+  + inserisciCostoEffettivo(costo: Float): Boolean
+}
+
+class ListinoTempario {
+  - tariffaOraria: Float
+  - fonteTariffa: String
+  + leggi(parte: String, tipo: String, gravita: String): Boolean
+}
+
+class VoceListino {
+  - parte: String
+  - prezzoRicambio: Float
+  - fonte: String
+}
+
+class VoceTempario {
+  - parte: String
+  - tipo: String
+  - gravita: String
+  - ore: Float
+  - fonte: String
+}
+
+class CasoConfermato {
+  - data: Date
+  - parte: String
+  - tipo: String
+  - gravita: String
+  - confidenza: Integer
+  - costoStimato: Float
+  - costoEffettivo: Float [0..1]
+}
+
+class Archivio {
+  + salvaCaso(c: CasoConfermato): Boolean
+  + cercaCasiSimili(parte: String, tipo: String, gravita: String): CasoConfermato [0..*]
+  + elencaCasi(): CasoConfermato [0..*] {dal più recente}
+  + eliminaCaso(c: CasoConfermato): Boolean
+}
+
+Analisi "1" -right- "1..5" Foto
+Foto "1" -right- "0..*" AreaCoperta
+Analisi .down.> ServizioGemini : <<usa>>
+ServizioGemini .right.> Danno : <<crea>>
+Analisi "1" -down- "0..*" Danno
+Danno "0..*" -right- "0..1" VoceListino
+Danno "0..*" -right- "0..1" VoceTempario
+VoceListino -[hidden]down- VoceTempario
+ListinoTempario "1" -left- "0..*" VoceListino
+ListinoTempario "1" -left- "0..*" VoceTempario
+Danno "1" -down- "0..1" CasoConfermato
+CasoConfermato "0..*" -right- "1" Archivio
+
+note top of Foto
+  {le foto non vengono
+  salvate su disco}
+end note
+
+note bottom of Danno
+  {gravita ∈ {lieve, moderato, grave}}
+  {costoStimato = R + H x T,
+   con R = 0 se la gravità non è grave}
+  {costoEffettivo > 0}
+end note
+@enduml

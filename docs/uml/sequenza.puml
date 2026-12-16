@@ -1,0 +1,80 @@
+@startuml
+mainframe sd Analisi completa di una foto
+hide footbox
+autonumber
+
+actor Utente as U
+participant App as A
+participant Gemini as G
+participant "Listino e tempario" as L
+database Archivio as DB
+
+== Caricamento e copertura della targa ==
+U -> A : caricaFoto(foto[1..5])
+A -> A : controllaFoto()
+alt formato non JPEG/PNG o oltre 10 MB
+  A --> U : messaggio di errore
+else file valido
+  A --> U : anteprima delle foto
+end
+opt targa o parti da nascondere
+  U -> A : copriArea(x, y, larghezza, altezza)
+  A -> A : copriAree()
+end
+A --> U : foto come verrà inviata
+
+== Analisi ==
+U -> A : avviaAnalisi()
+opt primo invio della sessione
+  A --> U : avviso servizio esterno
+end
+A --> U : indicatore di attesa
+A -> A : ridimensiona(1600)
+A -> G : analizza(fotoCoperta, prompt)
+alt connessione assente o errore di Gemini
+  A --> U : messaggio con la causa
+else risposta ricevuta
+  G --> A : risposta JSON
+  A -> A : controllaFormato()
+  opt formato errato: un solo nuovo tentativo
+    A -> G : analizza(fotoCoperta, prompt)
+    G --> A : risposta JSON
+    A -> A : controllaFormato()
+  end
+  alt formato ancora errato
+    A --> U : messaggio di errore (foto mantenute)
+  else formato corretto
+    loop per ogni danno
+      A -> L : leggi(parte, tipo, gravità)
+      L --> A : ricambio, ore, tariffa e fonte
+      alt parte presente
+        A -> A : calcolaCosto()  C = R + H x T
+      else parte non presente
+        A -> A : danno "non stimabile"
+      end
+      A -> DB : cercaCasiSimili(parte, tipo, gravità)
+      DB --> A : casi simili e costi
+      A -> A : confrontaConCasiSimili(casi)
+    end
+    A -> A : disegnaRiquadri()
+    A -> A : calcolaTotale()
+    A --> U : danni, preventivo, casi simili e avvisi
+
+    == Conferma o scarto ==
+    opt costo reale noto
+      U -> A : inserisciCostoEffettivo(costo)
+      alt costo non maggiore di zero
+        A --> U : messaggio di errore
+      end
+    end
+    alt Conferma
+      U -> A : conferma()
+      A -> DB : salvaCaso(caso)
+      A --> U : caso salvato (senza la foto)
+    else Scarta
+      U -> A : scarta()
+      A --> U : nessun dato salvato
+    end
+  end
+end
+@enduml

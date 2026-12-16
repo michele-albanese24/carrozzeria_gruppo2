@@ -1,0 +1,1 @@
+Qui vanno i file CSV delle annotazioni, uno per annotatore (formato in .claude/rules/valutazione.md).

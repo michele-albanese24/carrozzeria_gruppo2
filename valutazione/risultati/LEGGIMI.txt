@@ -1,0 +1,1 @@
+Qui vanno i file JSON di ogni chiamata a Gemini fatta per la valutazione.
