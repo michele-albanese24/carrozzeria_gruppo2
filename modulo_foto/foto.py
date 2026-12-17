@@ -1,30 +1,23 @@
 """
-foto.py - Modulo Foto e privacy (responsabile: Michele Albanese).
-
-Contiene le classi AreaCoperta e Foto, con i nomi del diagramma delle classi
-(docs/uml/classi.puml).
-
-Regola di privacy (RNF-14): le foto restano SOLO in memoria.
-In questo file non si salva mai nessun file su disco.
+Modulo foto: qui ci sono le classi AreaCoperta e Foto (come nel diagramma delle classi).
+Le foto non vengono mai salvate sul computer, stanno solo in memoria (RNF-14).
 """
 
 import io
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-# Valori presi dai requisiti consegnati
-FORMATI_AMMESSI = ("JPEG", "PNG")   # RS-01: solo JPEG e PNG
-DIMENSIONE_MAX_MB = 10              # RS-02: file al massimo di 10 MB
+# limiti presi dai requisiti
+FORMATI_AMMESSI = ("JPEG", "PNG")   # RS-01
+DIMENSIONE_MAX_MB = 10              # RS-02
 
 
 class AreaCoperta:
-    """Un rettangolo da riempire di nero (per esempio sopra la targa).
-
-    Le misure sono in pixel della foto ORIGINALE:
-    x, y = angolo in alto a sinistra; larghezza e altezza = dimensioni.
-    """
+    """Rettangolo da colorare di nero, ad esempio sopra la targa.
+    Le misure sono in pixel della foto originale."""
 
     def __init__(self, x: int, y: int, larghezza: int, altezza: int):
+        # x e y sono l'angolo in alto a sinistra del rettangolo
         self.x = x
         self.y = y
         self.larghezza = larghezza
@@ -32,44 +25,36 @@ class AreaCoperta:
 
 
 class Foto:
-    """Una foto caricata dall'utente, tenuta solo in memoria."""
+    """Una foto caricata dall'utente."""
 
     def __init__(self, nomeFile: str, contenuto: bytes):
-        # Dati ricevuti dal caricamento
-        self.nomeFile = nomeFile          # nome del file, solo per i messaggi
-        self.contenuto = contenuto        # i byte del file, in memoria
+        self.nomeFile = nomeFile          # serve solo per scriverlo nei messaggi
+        self.contenuto = contenuto        # i byte della foto
 
-        # Attributi del diagramma delle classi
-        self.formato = None               # "JPEG" o "PNG", letto dal contenuto
-        self.dimensioneMB = len(contenuto) / (1024 * 1024)
+        self.formato = None               # JPEG o PNG, lo scopriamo in controllaFoto
+        self.dimensioneMB = len(contenuto) / (1024 * 1024)   # da byte a MB
 
-        # Attributi di lavoro
-        self.immagine = None              # immagine Pillow, pronta dopo controllaFoto()
-        self.aree = []                    # lista di AreaCoperta (rettangoli da annerire)
-        self.immagineCoperta = None       # versione da inviare a Gemini (passo successivo)
-        self.messaggioErrore = ""         # spiegazione per l'utente se il controllo fallisce
+        self.immagine = None              # la foto aperta con Pillow
+        self.aree = []                    # i rettangoli neri da disegnare
+        self.immagineCoperta = None       # la foto con i rettangoli, da mandare a Gemini
+        self.messaggioErrore = ""         # cosa è andato storto, da far vedere all'utente
 
     def controllaFoto(self) -> bool:
-        """Controlla dimensione e formato reale del file (RS-01, RS-02).
+        """Controlla che la foto sia JPEG o PNG e non superi 10 MB.
+        Ritorna True se va bene, altrimenti False con il motivo in messaggioErrore."""
 
-        Restituisce True se la foto va bene.
-        Se non va bene restituisce False e scrive in self.messaggioErrore
-        la causa e cosa può fare l'utente (RNF-04).
-        """
-        # 1. Dimensione: si controlla per prima perché è la più semplice
+        # foto troppo pesante
         if self.dimensioneMB > DIMENSIONE_MAX_MB:
             self.messaggioErrore = (
                 f'Il file "{self.nomeFile}" pesa {self.dimensioneMB:.1f} MB: '
-                f"la dimensione massima è {DIMENSIONE_MAX_MB} MB. "
-                "Scegli una foto più leggera."
+                f"la dimensione massima è {DIMENSIONE_MAX_MB} MB. Scegli una foto più leggera."
             )
             return False
 
-        # 2. Formato reale: Pillow guarda il CONTENUTO del file, non il nome.
-        #    Così un file "auto.jpg" che in realtà non è una foto viene rifiutato.
+        # provo ad aprirla: se non è un'immagine, o è rovinata, Pillow dà errore
         try:
             img = Image.open(io.BytesIO(self.contenuto))
-            img.load()  # legge davvero tutta l'immagine: scopre i file rovinati
+            img.load()
         except (UnidentifiedImageError, OSError):
             self.messaggioErrore = (
                 f'Il file "{self.nomeFile}" non è un\'immagine leggibile. '
@@ -77,21 +62,19 @@ class Foto:
             )
             return False
 
+        # guardo il formato vero, non l'estensione del nome
         if img.format not in FORMATI_AMMESSI:
             self.messaggioErrore = (
                 f'Il file "{self.nomeFile}" è in formato {img.format}. '
                 "Formati accettati: JPEG e PNG."
             )
             return False
-
         self.formato = img.format
 
-        # 3. Le foto del telefono possono essere salvate "girate":
-        #    exif_transpose le raddrizza come le vede l'utente.
+        # le foto del telefono a volte sono girate, così le rimetto dritte
         img = ImageOps.exif_transpose(img)
 
-        # 4. Convertiamo in RGB (rosso, verde, blu): così JPEG e PNG
-        #    (che può avere la trasparenza) diventano tutti dello stesso tipo.
+        # porto tutto in RGB così JPEG e PNG sono uguali
         self.immagine = img.convert("RGB")
 
         self.messaggioErrore = ""
