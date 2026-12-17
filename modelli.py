@@ -96,16 +96,52 @@ class Danno(BaseModel):
 
     def calcolaCosto(self, tariffaOraria: float) -> float:
         """C = R + H x T, con R = 0 se la gravita' non e' grave."""
-        raise NotImplementedError("Da implementare: modulo preventivo")
+        if not self.isStimabile():
+            raise ValueError(
+                f"Danno non stimabile ({self.parte}, {self.tipo}, {self.gravita}): "
+                "manca una voce nel tempario o nel listino."
+            )
+
+        ore = self.voceTempario.ore
+        ricambio = self.voceListino.prezzoRicambio if self.gravita == "grave" else 0.0
+        costo = ricambio + ore * tariffaOraria
+        self.costoStimato = costo
+        return costo
 
     def isStimabile(self) -> bool:
         """Vero se il danno ha le voci necessarie in listino e tempario."""
-        raise NotImplementedError("Da implementare: modulo preventivo")
+        if self.voceTempario is None:
+            return False
+        if self.gravita == "grave" and self.voceListino is None:
+            return False
+        return True
 
     def confrontaConCasiSimili(self, casi: list) -> float:
         """Aggiorna numero e media dei casi simili, restituisce la differenza."""
-        raise NotImplementedError("Da implementare: modulo preventivo")
+        costi = []
+        for caso in casi:
+            # RS-29: usa il costo effettivo se presente, altrimenti quello stimato.
+            costo = (
+                caso.costoEffettivo
+                if caso.costoEffettivo is not None
+                else caso.costoStimato
+            )
+            if costo is not None:
+                costi.append(costo)
+
+        self.numeroCasiSimili = len(costi)
+        if not costi:
+            self.mediaCasiSimili = None
+            return 0.0
+
+        self.mediaCasiSimili = sum(costi) / len(costi)
+        if self.costoStimato is None:
+            return 0.0
+        return self.costoStimato - self.mediaCasiSimili
 
     def inserisciCostoEffettivo(self, costo: float) -> bool:
         """Accetta il costo reale solo se maggiore di zero."""
-        raise NotImplementedError("Da implementare: modulo preventivo")
+        if costo <= 0:
+            return False
+        self.costoEffettivo = float(costo)
+        return True
