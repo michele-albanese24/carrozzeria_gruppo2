@@ -1,5 +1,72 @@
 parte;tipo;gravita;ore;fonte
-paraurti anteriore;graffio;lieve;1,5;PROVA - non usare
-paraurti anteriore;ammaccatura;grave;4,0;PROVA - non usare
-faro anteriore;faro rotto;grave;1.5;PROVA - non usare
-portiera anteriore;ammaccatura;moderato;2,5;PROVA - non usare
+paraurti anteriore;graffio;lieve;0,75;Riferimenti lucidatura (media 30-60 min) - cons. 19/12/2026
+paraurti anteriore;graffio;moderato;2,25;Riferimenti carteggiatura e ritocco (media 1,5-3,0 h) - cons. 19/12/2026
+paraurti anteriore;graffio;grave;3,00;epreventivo.it (verniciatura paraurti) - cons. 19/12/2026
+paraurti anteriore;ammaccatura;lieve;1,50;tempario.it (SR base paraurti, media 1,0-2,0 h) - cons. 19/12/2026
+paraurti anteriore;ammaccatura;moderato;3,00;epreventivo.it (ripristino e verniciatura paraurti) - cons. 19/12/2026
+paraurti anteriore;ammaccatura;grave;4,50;epreventivo.it + tempario.it (SR 1,50 h + VE 3,00 h) - cons. 19/12/2026
+paraurti anteriore;crepa;moderato;3,00;epreventivo.it (riparazione e verniciatura paraurti) - cons. 19/12/2026
+paraurti anteriore;crepa;grave;4,50;epreventivo.it + tempario.it (SR 1,50 h + VE 3,00 h) - cons. 19/12/2026
+paraurti posteriore;graffio;lieve;0,75;Riferimenti lucidatura (media 30-60 min) - cons. 19/12/2026
+paraurti posteriore;graffio;moderato;2,25;Riferimenti carteggiatura e ritocco (media 1,5-3,0 h) - cons. 19/12/2026
+paraurti posteriore;graffio;grave;3,00;epreventivo.it (verniciatura paraurti) - cons. 19/12/2026
+paraurti posteriore;ammaccatura;lieve;1,50;tempario.it (SR base paraurti, media 1,0-2,0 h) - cons. 19/12/2026
+paraurti posteriore;ammaccatura;moderato;3,00;epreventivo.it (ripristino e verniciatura paraurti) - cons. 19/12/2026
+paraurti posteriore;ammaccatura;grave;4,50;epreventivo.it + tempario.it (SR 1,50 h + VE 3,00 h) - cons. 19/12/2026
+paraurti posteriore;crepa;moderato;3,00;epreventivo.it (riparazione e verniciatura paraurti) - cons. 19/12/2026
+paraurti posteriore;crepa;grave;4,50;epreventivo.it + tempario.it (SR 1,50 h + VE 3,00 h) - cons. 19/12/2026
+cofano;graffio;lieve;0,75;Riferimenti lucidatura (media 30-60 min) - cons. 19/12/2026
+cofano;graffio;moderato;2,25;Riferimenti carteggiatura e ritocco (media 1,5-3,0 h) - cons. 19/12/2026
+cofano;graffio;grave;3,50;epreventivo.it (verniciatura cofano, media 3,0-4,0 h) - cons. 19/12/2026
+cofano;ammaccatura;lieve;0,75;epreventivo.it (tecnica levabolli, media 30-60 min) - cons. 19/12/2026
+cofano;ammaccatura;moderato;4,50;epreventivo.it (lattoneria ~1 h + verniciatura 3,5 h) - cons. 19/12/2026
+cofano;ammaccatura;grave;5,00;epreventivo.it (SR cofano 1,5 h + verniciatura 3,5 h) - cons. 19/12/2026
+portellone posteriore;graffio;lieve;0,75;Riferimenti lucidatura (media 30-60 min) - cons. 19/12/2026
+portellone posteriore;graffio;moderato;2,25;Riferimenti carteggiatura e ritocco (media 1,5-3,0 h) - cons. 19/12/2026
+portellone posteriore;ammaccatura;lieve;0,75;epreventivo.it (tecnica levabolli, media 30-60 min) - cons. 19/12/2026
+portellone posteriore;ammaccatura;grave;5,00;epreventivo.it (rif. sostituzione e verniciatura pannello) - cons. 19/12/2026
+parafango anteriore;graffio;lieve;0,75;Riferimenti lucidatura (media 30-60 min) - cons. 19/12/2026
+parafango anteriore;graffio;moderato;2,25;epreventivo.it (verniciatura parafango, media 2,0-2,5 h) - cons. 19/12/2026
+parafango anteriore;ammaccatura;lieve;0,75;epreventivo.it (tecnica levabolli, media 30-60 min) - cons. 19/12/2026
+parafango anteriore;ammaccatura;moderato;2,25;epreventivo.it (verniciatura parafango, media 2,0-2,5 h) - cons. 19/12/2026
+parafango anteriore;ammaccatura;grave;3,40;epreventivo.it (SR 1,15 h + VE 2,25 h) - cons. 19/12/2026
+parafango posteriore;graffio;lieve;0,75;Riferimenti lucidatura (media 30-60 min) - cons. 19/12/2026
+parafango posteriore;graffio;moderato;2,25;epreventivo.it (verniciatura parafango, media 2,0-2,5 h) - cons. 19/12/2026
+parafango posteriore;ammaccatura;lieve;0,75;epreventivo.it (tecnica levabolli, media 30-60 min) - cons. 19/12/2026
+parafango posteriore;ammaccatura;moderato;2,25;epreventivo.it (verniciatura parafango, media 2,0-2,5 h) - cons. 19/12/2026
+parafango posteriore;ammaccatura;grave;3,40;epreventivo.it (SR 1,15 h + VE 2,25 h) - cons. 19/12/2026
+portiera anteriore;graffio;lieve;0,75;Riferimenti lucidatura (media 30-60 min) - cons. 19/12/2026
+portiera anteriore;graffio;moderato;2,25;Riferimenti carteggiatura e ritocco (media 1,5-3,0 h) - cons. 19/12/2026
+portiera anteriore;graffio;grave;3,00;epreventivo.it (verniciatura portiera, media 2,5-3,5 h) - cons. 19/12/2026
+portiera anteriore;ammaccatura;lieve;0,75;epreventivo.it (tecnica levabolli, media 30-60 min) - cons. 19/12/2026
+portiera anteriore;ammaccatura;moderato;4,50;epreventivo.it (lattoneria ~1,5 h + verniciatura 3,0 h) - cons. 19/12/2026
+portiera anteriore;ammaccatura;grave;5,00;epreventivo.it (sostituzione e verniciatura portiera) - cons. 19/12/2026
+portiera posteriore;graffio;lieve;0,75;Riferimenti lucidatura (media 30-60 min) - cons. 19/12/2026
+portiera posteriore;graffio;moderato;2,25;Riferimenti carteggiatura e ritocco (media 1,5-3,0 h) - cons. 19/12/2026
+portiera posteriore;graffio;grave;3,00;epreventivo.it (verniciatura portiera, media 2,5-3,5 h) - cons. 19/12/2026
+portiera posteriore;ammaccatura;lieve;0,75;epreventivo.it (tecnica levabolli, media 30-60 min) - cons. 19/12/2026
+portiera posteriore;ammaccatura;moderato;4,50;epreventivo.it (lattoneria ~1,5 h + verniciatura 3,0 h) - cons. 19/12/2026
+portiera posteriore;ammaccatura;grave;5,00;epreventivo.it (sostituzione e verniciatura portiera) - cons. 19/12/2026
+specchietto retrovisore;graffio;lieve;0,50;epreventivo.it (ritocco / smontaggio specchietto) - cons. 19/12/2026
+specchietto retrovisore;crepa;grave;0,50;epreventivo.it (sostituzione specchietto) - cons. 19/12/2026
+specchietto retrovisore;ammaccatura;grave;0,50;epreventivo.it (sostituzione specchietto) - cons. 19/12/2026
+faro anteriore;crepa;grave;0,85;Riferimenti officina (sostituzione faro, media 45-60 min) - cons. 19/12/2026
+faro anteriore;faro rotto;moderato;0,85;Riferimenti officina (sostituzione faro, media 45-60 min) - cons. 19/12/2026
+faro anteriore;faro rotto;grave;0,85;Riferimenti officina (sostituzione faro, media 45-60 min) - cons. 19/12/2026
+fanale posteriore;crepa;grave;0,85;Riferimenti officina (sostituzione fanale, media 45-60 min) - cons. 19/12/2026
+fanale posteriore;faro rotto;moderato;0,85;Riferimenti officina (sostituzione fanale, media 45-60 min) - cons. 19/12/2026
+fanale posteriore;faro rotto;grave;0,85;Riferimenti officina (sostituzione fanale, media 45-60 min) - cons. 19/12/2026
+parabrezza;crepa;lieve;1,50;carglass.it (sostituzione base senza ADAS) - cons. 19/12/2026
+parabrezza;crepa;grave;2,00;carglass.it (media 1,5-2,5 h sostituzione parabrezza) - cons. 19/12/2026
+parabrezza;vetro rotto;grave;2,00;carglass.it (media 1,5-2,5 h sostituzione parabrezza) - cons. 19/12/2026
+lunotto;crepa;grave;1,75;carglass.it + masterglass.it (media 1,5-2,0 h sostituzione lunotto) - cons. 19/12/2026
+lunotto;vetro rotto;grave;1,75;carglass.it + masterglass.it (media 1,5-2,0 h sostituzione lunotto) - cons. 19/12/2026
+finestrino laterale;vetro rotto;grave;1,50;carglass.it (rif. sostituzione cristalli auto) - cons. 19/12/2026
+tetto;graffio;lieve;0,75;Riferimenti lucidatura (media 30-60 min) - cons. 19/12/2026
+tetto;ammaccatura;lieve;0,75;epreventivo.it (tecnica levabolli, media 30-60 min) - cons. 19/12/2026
+cerchio;graffio;lieve;0,60;Riferimenti gommista (smontaggio ed equilibratura, media 30-45 min) - cons. 19/12/2026
+cerchio;ammaccatura;grave;0,60;Riferimenti gommista (sostituzione ed equilibratura, media 30-45 min) - cons. 19/12/2026
+pneumatico;pneumatico a terra;lieve;0,60;Riferimenti gommista (riparazione/cambio, media 30-45 min) - cons. 19/12/2026
+pneumatico;pneumatico a terra;moderato;0,60;Riferimenti gommista (riparazione/cambio, media 30-45 min) - cons. 19/12/2026
+pneumatico;pneumatico a terra;grave;0,60;Riferimenti gommista (cambio ed equilibratura, media 30-45 min) - cons. 19/12/2026
+pneumatico;crepa;grave;0,60;Riferimenti gommista (cambio ed equilibratura, media 30-45 min) - cons. 19/12/2026
