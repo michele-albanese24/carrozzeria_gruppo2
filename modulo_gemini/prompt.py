@@ -2,11 +2,16 @@ from typing import get_args
 from modelli import Parte, Tipo, CRITERI_GRAVITA
 
 def costruisciPrompt() -> str:
+    # le parole ammesse le prendo da modelli.py, così non le ricopio a mano
     parti = ", ".join(get_args(Parte))
     tipi = ", ".join(get_args(Tipo))
+
+    # i criteri sono in un dizionario: scrivo una riga per ogni gravità
     criteri = ""
     for nome, descrizione in CRITERI_GRAVITA.items():
         criteri = criteri + "- " + nome + ": " + descrizione + "\n"
+
+    # il testo che mando a Gemini insieme alla foto
         
     testo = f"""Sei un perito di carrozzeria. Osserva la foto di un'auto e cerca i danni visibili.
 Per ogni danno indica:
