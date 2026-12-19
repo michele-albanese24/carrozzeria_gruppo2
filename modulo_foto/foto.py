@@ -79,3 +79,14 @@ class Foto:
 
         self.messaggioErrore = ""
         return True
+
+    def copriArea(self, x: int, y: int, larghezza: int, altezza: int):
+        """Aggiunge un rettangolo da coprire (RU-03). Le misure sono in pixel della foto originale."""
+        # un rettangolo senza larghezza o senza altezza non copre niente: lo ignoro
+        if larghezza <= 0 or altezza <= 0:
+            return
+        self.aree.append(AreaCoperta(x, y, larghezza, altezza))
+
+    def rimuoviArea(self, posizione: int):
+        """Toglie un rettangolo disegnato per sbaglio (RU-04). posizione 0 = il primo."""
+        del self.aree[posizione]
