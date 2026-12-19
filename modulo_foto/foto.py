@@ -5,11 +5,12 @@ Le foto non vengono mai salvate sul computer, stanno solo in memoria (RNF-14).
 
 import io
 
-from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL import Image, ImageDraw, ImageOps, UnidentifiedImageError
 
 # limiti presi dai requisiti
 FORMATI_AMMESSI = ("JPEG", "PNG")   # RS-01
 DIMENSIONE_MAX_MB = 10              # RS-02
+MARGINE_PIXEL = 2                   # nero in più intorno a ogni rettangolo, per sicurezza (RNF-08)
 
 
 class AreaCoperta:
@@ -90,3 +91,20 @@ class Foto:
     def rimuoviArea(self, posizione: int):
         """Toglie un rettangolo disegnato per sbaglio (RU-04). posizione 0 = il primo."""
         del self.aree[posizione]
+
+    def copriAree(self):
+        """Crea immagineCoperta: la foto con tutti i rettangoli neri (RS-04)."""
+        # copio solo i pixel in una foto nuova: così i dati nascosti
+        # (per esempio la posizione GPS del telefono) non vengono copiati
+        self.immagineCoperta = Image.new("RGB", self.immagine.size)
+        self.immagineCoperta.paste(self.immagine)
+
+        disegno = ImageDraw.Draw(self.immagineCoperta)
+        for area in self.aree:
+            # allargo ogni rettangolo di MARGINE_PIXEL per lato
+            sinistra = area.x - MARGINE_PIXEL
+            alto = area.y - MARGINE_PIXEL
+            destra = area.x + area.larghezza + MARGINE_PIXEL
+            basso = area.y + area.altezza + MARGINE_PIXEL
+            # Pillow taglia da solo le parti che escono dalla foto
+            disegno.rectangle([sinistra, alto, destra, basso], fill="black")
