@@ -1,5 +1,7 @@
 import os
-
+import io
+from datetime import datetime
+from google.genai import types
 from dotenv import load_dotenv
 from google import genai
 from pydantic import ValidationError
@@ -13,6 +15,7 @@ class ServizioGemini:
         self.modello = "gemini-3.8-flash"
         # il collegamento con Gemini si crea solo quando serve (vedi creaClient)
         self.client = None
+        self.ultimaChiamata = None
 
     def creaClient(self):
         # se il collegamento esiste già non lo rifaccio
@@ -31,6 +34,38 @@ class ServizioGemini:
 
         self.client = genai.Client(api_key=chiave)
         return self.client
+
+    def analizza(self, foto, prompt):
+        # prima il collegamento: se manca la chiave ci fermiamo subito
+        client = self.creaClient()
+
+        # la foto coperta diventa un file JPEG tenuto solo in memoria
+        memoria = io.BytesIO()
+        foto.immagineCoperta.convert("RGB").save(memoria, format="JPEG", quality=90)
+        immagine = types.Part.from_bytes(data=memoria.getvalue(), mime_type="image/jpeg")
+
+        # chiedo una risposta JSON fatta come RispostaGemini
+        risposta = client.models.generate_content(
+            model=self.modello,
+            contents=[prompt, immagine],
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=RispostaGemini,
+            ),
+        )
+
+        # mi segno i dati della chiamata: serviranno per la valutazione
+        uso = risposta.usage_metadata
+        self.ultimaChiamata = {
+            "data": datetime.now().isoformat(),
+            "modello": self.modello,
+            "prompt": prompt,
+            "risposta": risposta.text,
+            "token_ingresso": uso.prompt_token_count,
+            "token_uscita": uso.candidates_token_count,
+            "token_ragionamento": uso.thoughts_token_count,
+        }
+        return risposta.text
 
     def controllaFormato(self, risposta):
         # vero se la risposta rispetta le regole di RispostaGemini, falso altrimenti
