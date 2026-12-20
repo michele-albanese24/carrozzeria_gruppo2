@@ -2,11 +2,17 @@ import os
 import io
 from datetime import datetime
 from google.genai import types
+from google.genai import errors
 from dotenv import load_dotenv
 from google import genai
 from pydantic import ValidationError
 
-from modelli import RispostaGemini
+from modelli import Danno, RispostaGemini
+
+
+class ErroreAnalisi(Exception):
+    # errore con un messaggio in italiano, pronto da mostrare all'utente
+    pass
 
 
 class ServizioGemini:
@@ -27,7 +33,7 @@ class ServizioGemini:
         chiave = os.getenv("GEMINI_API_KEY")
 
         if not chiave or chiave == "scrivi-qui-la-chiave":
-            raise ValueError(
+            raise ErroreAnalisi(
                 "Manca la chiave di Gemini. Scrivila nel file .env "
                 "alla riga GEMINI_API_KEY e riavvia il programma."
             )
@@ -74,3 +80,37 @@ class ServizioGemini:
             return True
         except ValidationError:
             return False
+
+
+def analizzaConRiprova(servizio, foto, prompt):
+    # prova al massimo 2 volte: la seconda solo se il formato della risposta è sbagliato
+    for tentativo in range(2):
+        try:
+            risposta = servizio.analizza(foto, prompt)
+        except ErroreAnalisi:
+            # ha già un messaggio in italiano (per esempio la chiave mancante)
+            raise
+        except errors.APIError as e:
+            # Gemini ha risposto con un errore: il codice dice qual è la causa
+            if e.code in (401, 403):
+                causa = "La chiave di Gemini non è valida o non ha i permessi. Controlla il file .env."
+            elif e.code == 429:
+                causa = "Troppe richieste a Gemini in poco tempo. Aspetta un minuto e riprova."
+            else:
+                causa = f"Gemini ha restituito un errore (codice {e.code}). Riprova tra qualche minuto."
+            raise ErroreAnalisi(causa + " Le foto sono state mantenute.") from e
+        except Exception as e:
+            # qualunque altro errore durante l'invio: di solito è la connessione
+            raise ErroreAnalisi(
+                "Non riesco a collegarmi a Gemini. Controlla la connessione a internet "
+                "e riprova. Le foto sono state mantenute."
+            ) from e
+
+        if servizio.controllaFormato(risposta):
+            dati = RispostaGemini.model_validate_json(risposta)
+            return [Danno.daGemini(d) for d in dati.danni]
+
+    raise ErroreAnalisi(
+        "Gemini ha risposto in un formato non valido anche al secondo tentativo. "
+        "Le foto sono state mantenute: premi di nuovo Analizza."
+    )
