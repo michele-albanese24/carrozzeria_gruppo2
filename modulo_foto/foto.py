@@ -4,12 +4,14 @@ Le foto non vengono mai salvate sul computer, stanno solo in memoria (RNF-14).
 """
 
 import io
+import math
 
 from PIL import Image, ImageDraw, ImageOps, UnidentifiedImageError
 
 # limiti presi dai requisiti
 FORMATI_AMMESSI = ("JPEG", "PNG")   # RS-01
 DIMENSIONE_MAX_MB = 10              # RS-02
+LATO_MAX_PIXEL = 1600               # RNF-02
 MARGINE_PIXEL = 2                   # nero in più intorno a ogni rettangolo, per sicurezza (RNF-08)
 
 
@@ -98,13 +100,34 @@ class Foto:
         # (per esempio la posizione GPS del telefono) non vengono copiati
         self.immagineCoperta = Image.new("RGB", self.immagine.size)
         self.immagineCoperta.paste(self.immagine)
+        self.disegnaRettangoliNeri(1)   # scala 1 = misure originali
 
+    def ridimensiona(self, latoMax: int = LATO_MAX_PIXEL):
+        """Rimpicciolisce immagineCoperta in modo che il lato più lungo sia al massimo latoMax (RNF-02)."""
+        if self.immagineCoperta is None:
+            self.copriAree()
+
+        larghezza, altezza = self.immagineCoperta.size
+        latoLungo = max(larghezza, altezza)
+        if latoLungo <= latoMax:
+            return  # è già abbastanza piccola: non la ingrandisco
+
+        scala = latoMax / latoLungo   # es. 1600 / 4000 = 0,4
+        nuoveMisure = (round(larghezza * scala), round(altezza * scala))
+        self.immagineCoperta = self.immagineCoperta.resize(nuoveMisure)
+
+        # rimpicciolendo, i bordi del nero si mescolano con i colori vicini:
+        # ridisegno i rettangoli alla nuova scala così restano neri pieni (RNF-08)
+        self.disegnaRettangoliNeri(scala)
+
+    def disegnaRettangoliNeri(self, scala: float):
+        """Disegna su immagineCoperta tutti i rettangoli, moltiplicati per scala, con il margine."""
         disegno = ImageDraw.Draw(self.immagineCoperta)
         for area in self.aree:
-            # allargo ogni rettangolo di MARGINE_PIXEL per lato
-            sinistra = area.x - MARGINE_PIXEL
-            alto = area.y - MARGINE_PIXEL
-            destra = area.x + area.larghezza + MARGINE_PIXEL
-            basso = area.y + area.altezza + MARGINE_PIXEL
+            # floor arrotonda in giù e ceil in su: così il rettangolo non diventa mai più piccolo
+            sinistra = math.floor(area.x * scala) - MARGINE_PIXEL
+            alto = math.floor(area.y * scala) - MARGINE_PIXEL
+            destra = math.ceil((area.x + area.larghezza) * scala) + MARGINE_PIXEL
+            basso = math.ceil((area.y + area.altezza) * scala) + MARGINE_PIXEL
             # Pillow taglia da solo le parti che escono dalla foto
             disegno.rectangle([sinistra, alto, destra, basso], fill="black")
