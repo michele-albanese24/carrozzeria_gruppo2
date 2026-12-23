@@ -1,0 +1,46 @@
+{
+  "danni": [
+    {
+      "parte": "paraurti anteriore",
+      "tipo": "crepa",
+      "gravita": "grave",
+      "riquadro": [471, 62, 949, 517],
+      "confidenza": 95
+    },
+    {
+      "parte": "faro anteriore",
+      "tipo": "faro rotto",
+      "gravita": "grave",
+      "riquadro": [451, 381, 707, 558],
+      "confidenza": 96
+    },
+    {
+      "parte": "cofano",
+      "tipo": "ammaccatura",
+      "gravita": "grave",
+      "riquadro": [315, 115, 532, 642],
+      "confidenza": 93
+    },
+    {
+      "parte": "parafango anteriore",
+      "tipo": "ammaccatura",
+      "gravita": "grave",
+      "riquadro": [342, 538, 626, 713],
+      "confidenza": 92
+    },
+    {
+      "parte": "pneumatico",
+      "tipo": "pneumatico a terra",
+      "gravita": "grave",
+      "riquadro": [582, 535, 847, 688],
+      "confidenza": 95
+    },
+    {
+      "parte": "portiera anteriore",
+      "tipo": "graffio",
+      "gravita": "moderato",
+      "riquadro": [386, 701, 625, 807],
+      "confidenza": 85
+    }
+  ]
+}
