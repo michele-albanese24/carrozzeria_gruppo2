@@ -10,3 +10,4 @@ pandas
 scikit-learn
 # Componente per disegnare i rettangoli sulla foto: lo sceglie il modulo foto
 # (vedi .claude/rules/modulo-foto.md) e lo aggiunge qui con la versione.
+streamlit-drawable-canvas==0.13.0
