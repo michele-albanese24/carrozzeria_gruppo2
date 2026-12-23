@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 
 SEME = 2026     # con lo stesso seme escono sempre le stesse foto
-QUANTE = 250    # 70 da annotare, più le riserve per quelle da scartare
+QUANTE = 400    # 70 da annotare, più le riserve per quelle da scartare
 
 cartella = Path(__file__).parent
 cartella_foto = cartella / "foto"          # ignorata da Git
@@ -23,7 +23,8 @@ with zipfile.ZipFile(sys.argv[1]) as archivio:
     if elenco.exists():
         with open(elenco, encoding="utf-8") as f:
             salvate = [riga["file_originale"] for riga in csv.DictReader(f, delimiter=";")]
-        if salvate != scelte:
+        # posso aumentare QUANTE, ma le foto già sorteggiate devono restare uguali
+        if salvate != scelte[:len(salvate)]:
             sys.exit("Le foto sorteggiate non coincidono con elenco_foto.csv: controlla lo zip.")
 
     cartella_foto.mkdir(exist_ok=True)
