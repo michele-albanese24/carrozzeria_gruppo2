@@ -18,7 +18,8 @@ sys.path.append(str(cartella.parent))   # così trovo modelli.py e modulo_gemini
 from modelli import CRITERI_GRAVITA, Gravita, Parte, Tipo
 from modulo_gemini.riquadri import disegnaRiquadri
 
-ANNOTATORI = ["alessandro", "giulio", "michele"]
+# "finali" sono le annotazioni decise insieme dopo aver risolto i disaccordi
+ANNOTATORI = ["alessandro", "giulio", "michele", "finali"]
 COLONNE = ["foto", "parte", "tipo", "gravita", "ymin", "xmin", "ymax", "xmax"]
 
 # componente fatto in casa: Streamlit non ha un modo per disegnare sulle foto.
