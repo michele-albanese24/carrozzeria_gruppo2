@@ -109,14 +109,36 @@ def rettangoliDalDisegno(datiDisegno: dict | None, scalaX: float, scalaY: float)
         larghezzaSchermo = oggetto["width"] * oggetto.get("scaleX", 1)
         altezzaSchermo = oggetto["height"] * oggetto.get("scaleY", 1)
 
+        # con la matita il rettangolo si può anche ruotare: copro il rettangolo dritto
+        # che contiene tutti e 4 gli angoli, così copro un po' di più ma mai di meno
+        angoli = angoliDelRettangolo(
+            oggetto["left"], oggetto["top"], larghezzaSchermo, altezzaSchermo, oggetto.get("angle", 0)
+        )
+        tutteLeX = [x for x, y in angoli]
+        tutteLeY = [y for x, y in angoli]
+
         # floor arrotonda in giù e ceil in su: il rettangolo non diventa mai più piccolo.
         # max(0, ...) taglia la parte di rettangolo che esce dal bordo sinistro o alto
-        sinistra = max(0, math.floor(oggetto["left"] * scalaX))
-        alto = max(0, math.floor(oggetto["top"] * scalaY))
-        destra = math.ceil((oggetto["left"] + larghezzaSchermo) * scalaX)
-        basso = math.ceil((oggetto["top"] + altezzaSchermo) * scalaY)
+        sinistra = max(0, math.floor(min(tutteLeX) * scalaX))
+        alto = max(0, math.floor(min(tutteLeY) * scalaY))
+        destra = math.ceil(max(tutteLeX) * scalaX)
+        basso = math.ceil(max(tutteLeY) * scalaY)
         rettangoli.append((sinistra, alto, destra - sinistra, basso - alto))
     return rettangoli
+
+
+def angoliDelRettangolo(x: float, y: float, larghezza: float, altezza: float, gradi: float) -> list:
+    """Restituisce i 4 angoli (x, y) di un rettangolo ruotato di tot gradi in senso orario.
+    La libreria lo fa girare intorno al suo angolo in alto a sinistra, cioè il punto (x, y)."""
+    radianti = math.radians(gradi)   # seno e coseno in Python vogliono i radianti
+    coseno = math.cos(radianti)
+    seno = math.sin(radianti)
+
+    angoli = []
+    for dx, dy in [(0, 0), (larghezza, 0), (0, altezza), (larghezza, altezza)]:
+        # formula della rotazione di un punto; con 0 gradi il punto resta dov'è
+        angoli.append((x + dx * coseno - dy * seno, y + dx * seno + dy * coseno))
+    return angoli
 
 
 def mostraAvvisoPrivacy() -> bool:
