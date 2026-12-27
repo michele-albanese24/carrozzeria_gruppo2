@@ -1,0 +1,155 @@
+# Riconoscimento dei danni con Gemini e sua valutazione
+
+> Bozza del 27/12. Le parti segnate con **[DA COMPLETARE]** aspettano le annotazioni.
+
+## 1. Il modello e come lo usiamo
+
+Non addestriamo un modello nostro: usiamo Gemini tramite API, con la libreria `google-genai`. Il modello è
+`gemini-3.8-flash`, a pagamento. Nel documento di progetto avevamo indicato `gemini-3.5-flash`, che abbiamo
+sostituito.
+
+A ogni chiamata mandiamo una sola foto, già coperta e ridotta a 1600 pixel sul lato lungo (JPEG, qualità 90), insieme
+a un prompt. Il prompt chiede per ogni danno la parte, il tipo, la gravità, un riquadro e la confidenza da 0 a 100.
+Le parti (17), i tipi (6) e i criteri di gravità (3 livelli) non sono ricopiati a mano: il prompt li prende da
+`modelli.py`, lo stesso file che usa il resto dell'app.
+
+Chiediamo la risposta in JSON con uno schema fisso (output strutturato) e la ricontrolliamo con Pydantic. Se il formato
+è sbagliato la richiesta si ripete una sola volta. I riquadri arrivano come `[ymin, xmin, ymax, xmax]` su una scala
+da 0 a 1000. La temperatura è quella predefinita.
+
+## 2. Le foto
+
+Le foto vengono da **VehiDE** (versione 2, scaricata da Kaggle, licenza CC BY-NC 4.0), che contiene 13.622 immagini.
+**[DA COMPLETARE: citazione completa di Huynh et al.]**
+
+Abbiamo sorteggiato le foto con un seme fisso (2026), così l'elenco si può rifare uguale, e le abbiamo guardate
+nell'ordine di sorteggio finché ne abbiamo avute 70 utilizzabili. La selezione è stata fatta con l'aiuto di un
+assistente di intelligenza artificiale (Claude) e prima di interrogare Gemini. Per arrivare a 70 ne abbiamo scartate 311:
+
+| Motivo dello scarto | Foto |
+|---|---|
+| Segni o scritte fatte a mano sull'auto (suggeriscono dov'è il danno) | 229 |
+| Parte non riconoscibile | 42 |
+| Auto smontata | 18 |
+| Camion | 10 |
+| Stessa auto di un'altra foto | 5 |
+| Nessun danno visibile | 4 |
+| Persona riconoscibile | 2 |
+| Danno su una parte che non è nel nostro elenco | 1 |
+
+Prima di inviare le foto copriamo le targhe (20 foto) e le scritte gialle stampate sulle immagini (60 foto), che
+possono contenere targa o email. Le posizioni sono in `coperture.csv`; la copertura usa la classe `Foto` dell'app.
+Le foto coperte restano solo in memoria.
+
+**CarDD.** Avevamo previsto anche 100 foto del dataset CarDD (Wang et al., 2023), per cui serve il permesso degli
+autori. **[DA COMPLETARE: ricevuto o no. Se no: la valutazione usa solo le 70 foto di VehiDE.]**
+
+## 3. Le annotazioni
+
+Due persone del gruppo annotano le 70 foto separatamente, senza vedere il lavoro dell'altra né le risposte di Gemini.
+Chi ha scritto il prompt non annota. I disaccordi si risolvono insieme e il risultato è il riferimento per le metriche.
+
+L'accordo tra i due si misura con il **kappa di Cohen**, per la gravità nella versione pesata. Si calcola sui danni
+segnati da entrambi, cioè con riquadri che hanno un IoU di almeno 0,3.
+
+| Misura | Valore |
+|---|---|
+| Danni segnati da entrambi | **[DA COMPLETARE]** |
+| Danni segnati da uno solo | **[DA COMPLETARE]** |
+| Kappa sulla parte | **[DA COMPLETARE]** |
+| Kappa sul tipo | **[DA COMPLETARE]** |
+| Kappa pesato sulla gravità | **[DA COMPLETARE]** |
+
+## 4. Come abbiamo fatto le prove
+
+Ogni foto è stata analizzata 3 volte con le stesse impostazioni, per un totale di 210 chiamate. Per ognuna abbiamo
+salvato in un file JSON nome della foto, prompt, modello, data e ora, impostazioni, risposta grezza e token usati.
+
+## 5. Le metriche
+
+- **IoU**: superficie in comune tra il riquadro di Gemini e quello annotato, divisa per la superficie che coprono insieme.
+- Un danno di Gemini è **giusto** se il tipo coincide e l'IoU è almeno 0,5. Riportiamo anche la soglia 0,3, scelta prima
+  di vedere i risultati, perché per i danni sottili (graffi, crepe) basta poco per scendere sotto 0,5.
+- **Precisione**: tra i danni segnalati, quanti sono giusti. **Richiamo**: tra i danni annotati, quanti ne trova.
+  **F1** riassume le due.
+- **Allucinazione**: danno segnalato dove non c'è nessun danno annotato. Un tipo sbagliato nel punto giusto è contato
+  a parte.
+- Le 3 ripetizioni si sommano.
+
+## 6. Risultati
+
+### 6.1 Formato, costo e tempi
+
+- Tutte le 210 risposte erano nel formato richiesto: il secondo tentativo non è mai servito.
+- Costo totale: 0,755 dollari, circa 0,0036 per foto analizzata (prezzi validi fino al 31/12/2026, poi raddoppiano).
+  Nel documento di progetto avevamo stimato circa 0,03 dollari per analisi.
+- Token medi per chiamata: 1407 in ingresso, 124 di risposta e 554 di ragionamento. Il ragionamento è la parte che
+  varia di più (da 114 a 2850).
+- Tempo tra una risposta e la successiva: mediana 6,6 secondi, 9,5 nel 90% dei casi, massimo 26,5. È dentro il
+  limite di 30 secondi del requisito RNF-01, misurato però sulla nostra connessione e senza controllare la velocità.
+
+### 6.2 Cosa ha segnalato Gemini
+
+In 210 risposte ha segnalato 354 danni, in media 1,7 per foto e al massimo 4. Non ha mai risposto "nessun danno".
+
+| Tipo | Danni | % | | Gravità | Danni | % |
+|---|---|---|---|---|---|---|
+| crepa | 82 | 23 | | moderato | 155 | 44 |
+| ammaccatura | 82 | 23 | | grave | 128 | 36 |
+| faro rotto | 76 | 21 | | lieve | 71 | 20 |
+| graffio | 64 | 18 | | | | |
+| vetro rotto | 50 | 14 | | | | |
+| pneumatico a terra | 0 | 0 | | | | |
+
+Le parti più segnalate sono il paraurti anteriore (81), il parabrezza e il faro anteriore (39 ciascuno) e lo
+specchietto retrovisore (37).
+
+### 6.3 Variabilità
+
+Rifacendo l'analisi le risposte non sono sempre le stesse:
+
+- stesse parti, tipi e gravità in tutte e 3 le prove: 43 foto su 70;
+- stesse parti e tipi (gravità esclusa): 52 foto su 70;
+- concordanza media tra due prove della stessa foto: 0,86 su 1 (conta i danni con lo stesso tipo e IoU almeno 0,5).
+
+### 6.4 Precisione, richiamo e allucinazioni
+
+**[DA COMPLETARE con le tabelle di `valutazione/tabelle/finali/`]**
+
+| Tipo | Precisione | Richiamo | F1 |
+|---|---|---|---|
+| ammaccatura | | | |
+| graffio | | | |
+| crepa | | | |
+| vetro rotto | | | |
+| faro rotto | | | |
+| tutti | | | |
+
+### 6.5 Confidenza
+
+La confidenza dichiarata è sempre alta: va da 75 a 100, con mediana 95, e il 74% dei danni ha almeno 90. L'avviso
+dell'app per i danni sotto il 50% (RS-18) non sarebbe mai comparso su queste foto.
+
+**[DA COMPLETARE: confronto tra confidenza e correttezza, per fasce.]**
+
+## 7. Limiti
+
+- Il campione è più facile del dataset: abbiamo scartato la maggior parte delle foto sorteggiate, soprattutto per i
+  segni a mano.
+- Non ci sono foto di auto integre, quindi non sappiamo se Gemini inventa danni su un'auto sana.
+- Le foto vengono da un solo dataset e 70 sono poche, soprattutto per i singoli tipi di danno.
+- Chi annota non è un perito: il riferimento può contenere errori.
+- Le prove sono state fatte in un solo giorno, con un solo modello e un solo prompt. Il modello del fornitore può
+  cambiare nel tempo.
+
+## Come rifare le prove
+
+Dalla cartella principale, con le foto preparate (`scegli_foto.py` e `seleziona_foto.py`):
+
+```
+python -m valutazione.esegui 70
+python -m valutazione.accordo alessandro michele
+python -m valutazione.metriche
+```
+
+`esegui` salta le prove già salvate in `risultati/`: per rifarle davvero la cartella va svuotata, e le chiamate si pagano.
