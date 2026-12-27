@@ -22,9 +22,9 @@ Citazione: Huynh N. T., Tran N. N. D., Huynh A. T., Hoang V.-D., Nguyen H. D. (2
 Automatic vehicle damage detection in Car insurance. 15th International Conference on Knowledge and Systems
 Engineering (KSE), pp. 1-6. DOI: 10.1109/KSE59128.2023.10299490.
 
-Abbiamo sorteggiato le foto con un seme fisso (2026), così l'elenco si può rifare uguale, e le abbiamo guardate
-nell'ordine di sorteggio finché ne abbiamo avute 70 utilizzabili. La selezione è stata fatta con l'aiuto di un
-assistente di intelligenza artificiale (Claude) e prima di interrogare Gemini. Per arrivare a 70 ne abbiamo scartate 311:
+Abbiamo sorteggiato le foto con un seme fisso (2026), così l'elenco si può rifare uguale. Le foto sono state esaminate
+nell'ordine di sorteggio, prima di interrogare Gemini, fino ad averne 70 utilizzabili. Per arrivare a 70 ne sono
+state scartate 311:
 
 | Motivo dello scarto | Foto |
 |---|---|
