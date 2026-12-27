@@ -22,6 +22,8 @@ from modulo_foto.foto import Foto
 
 NERO = (0, 0, 0)
 NUMERO_FOTO = 20          # RNF-08: verifica su 20 foto
+QUALITA_JPEG = 90         # la stessa che usa il modulo Gemini quando invia la foto
+SOGLIA_QUASI_NERO = 32    # da 0 (nero) a 255: fino a qui a occhio è ancora nero
 ESTENSIONI_FOTO = (".jpg", ".jpeg", ".png")
 
 # 20 misure diverse: orizzontali, verticali, piccole, grandi e con numeri "storti"
@@ -33,18 +35,17 @@ MISURE_DI_PROVA = [
 ]
 
 
-def contaPixelScoperti(foto: Foto) -> int:
-    """Conta i pixel dentro le aree coperte che NON sono neri nella foto finale.
-    0 vuol dire che la foto rispetta RNF-08."""
+def ritagliaAree(foto: Foto, immagine: Image.Image) -> list[Image.Image]:
+    """Ritaglia da immagine (la foto finale) i pezzi che dovevano essere coperti di nero."""
     larghezzaOriginale, altezzaOriginale = foto.immagine.size
-    larghezzaFinale, altezzaFinale = foto.immagineCoperta.size
+    larghezzaFinale, altezzaFinale = immagine.size
 
     # la foto finale può essere rimpicciolita: calcolo la scala dalle misure vere,
     # senza fidarmi dei conti fatti dentro ridimensiona
     scalaX = larghezzaFinale / larghezzaOriginale
     scalaY = altezzaFinale / altezzaOriginale
 
-    scoperti = 0
+    ritagli = []
     for area in foto.aree:
         # i bordi dell'area nella foto finale, arrotondati verso fuori;
         # max e min tagliano le parti che escono dalla foto
@@ -54,12 +55,36 @@ def contaPixelScoperti(foto: Foto) -> int:
         basso = min(altezzaFinale, math.ceil((area.y + area.altezza) * scalaY))
         if destra <= sinistra or basso <= alto:
             continue   # l'area è tutta fuori dalla foto: non c'è niente da controllare
+        ritagli.append(immagine.crop((sinistra, alto, destra, basso)))
+    return ritagli
 
-        ritaglio = foto.immagineCoperta.crop((sinistra, alto, destra, basso))
+
+def contaPixelScoperti(foto: Foto) -> int:
+    """Conta i pixel dentro le aree coperte che NON sono neri nella foto finale.
+    0 vuol dire che la foto rispetta RNF-08."""
+    scoperti = 0
+    for ritaglio in ritagliaAree(foto, foto.immagineCoperta):
         for pixel in ritaglio.get_flattened_data():
             if pixel != NERO:
                 scoperti += 1
     return scoperti
+
+
+def chiaroreDopoJpeg(foto: Foto) -> int:
+    """Trasforma la foto finale in JPEG, come fa il modulo Gemini prima di inviarla, e
+    restituisce il valore più chiaro (0-255) trovato dentro le aree coperte.
+    Il JPEG comprime e sporca un po' i bordi: il nero diventa quasi nero, ma sotto
+    non torna niente, perché i pixel originali sono già stati cancellati prima."""
+    memoria = io.BytesIO()   # sempre in memoria, niente file su disco
+    foto.immagineCoperta.save(memoria, format="JPEG", quality=QUALITA_JPEG)
+    inviata = Image.open(memoria).convert("RGB")
+
+    massimo = 0
+    for ritaglio in ritagliaAree(foto, inviata):
+        # getextrema dà (minimo, massimo) per rosso, verde e blu
+        for minimoColore, massimoColore in ritaglio.getextrema():
+            massimo = max(massimo, massimoColore)
+    return massimo
 
 
 def aggiungiRettangoliCasuali(foto: Foto, casuale: random.Random):
@@ -145,11 +170,13 @@ def main():
     for foto, (nome, scoperti) in zip(tutte, controllaTutte(tutte)):
         larghezza, altezza = foto.immagine.size
         descrizione = f"{nome} ({larghezza}x{altezza}, {len(foto.aree)} rettangol{'o' if len(foto.aree) == 1 else 'i'})"
-        if scoperti == 0:
+        chiarore = chiaroreDopoJpeg(foto)
+        if scoperti == 0 and chiarore <= SOGLIA_QUASI_NERO:
             superate += 1
-            print(f"[OK] {descrizione}")
+            esito = "OK"
         else:
-            print(f"[NO] {descrizione}: {scoperti} pixel non neri dentro le aree")
+            esito = "NO"
+        print(f"[{esito}] {descrizione}: {scoperti} pixel non neri, dopo il JPEG al massimo {chiarore} su 255")
 
     print(f"\nRisultato: {superate} foto su {len(tutte)} superano il controllo RNF-08")
     # codice di uscita 1 se qualcosa non va, così si vede anche da un altro programma
