@@ -50,13 +50,17 @@ portiera posteriore;ammaccatura;grave;5,00;epreventivo.it (sostituzione e vernic
 specchietto retrovisore;graffio;lieve;0,50;epreventivo.it (ritocco / smontaggio specchietto) - cons. 19/12/2026
 specchietto retrovisore;crepa;grave;0,50;epreventivo.it (sostituzione specchietto) - cons. 19/12/2026
 specchietto retrovisore;ammaccatura;grave;0,50;epreventivo.it (sostituzione specchietto) - cons. 19/12/2026
+specchietto retrovisore;vetro rotto;moderato;0,40;espertoautoricambi.it + ricambi-carrozzeria.com (sostituzione solo vetro, 15-30 min) - cons. 27/12/2026
 faro anteriore;crepa;grave;0,85;Riferimenti officina (sostituzione faro, media 45-60 min) - cons. 19/12/2026
+faro anteriore;faro rotto;lieve;0,85;espertoautoricambi.it + rif. officina (sostituzione faro base, 45-60 min) - cons. 27/12/2026
 faro anteriore;faro rotto;moderato;0,85;Riferimenti officina (sostituzione faro, media 45-60 min) - cons. 19/12/2026
 faro anteriore;faro rotto;grave;0,85;Riferimenti officina (sostituzione faro, media 45-60 min) - cons. 19/12/2026
 fanale posteriore;crepa;grave;0,85;Riferimenti officina (sostituzione fanale, media 45-60 min) - cons. 19/12/2026
+fanale posteriore;faro rotto;lieve;0,40;ricambi-carrozzeria.com (sostituzione rapida da bagagliaio, 15-30 min) - cons. 27/12/2026
 fanale posteriore;faro rotto;moderato;0,85;Riferimenti officina (sostituzione fanale, media 45-60 min) - cons. 19/12/2026
 fanale posteriore;faro rotto;grave;0,85;Riferimenti officina (sostituzione fanale, media 45-60 min) - cons. 19/12/2026
-parabrezza;crepa;lieve;1,50;carglass.it (sostituzione base senza ADAS) - cons. 19/12/2026
+parabrezza;crepa;lieve;0,50;carglass.it + doctorglass.com (riparazione scheggiatura con resina, ~30 min) - cons. 27/12/2026
+parabrezza;crepa;moderato;1,50;carglass.it + doctorglass.com (sostituzione standard senza ADAS per crepa estesa) - cons. 27/12/2026
 parabrezza;crepa;grave;2,00;carglass.it (media 1,5-2,5 h sostituzione parabrezza) - cons. 19/12/2026
 parabrezza;vetro rotto;grave;2,00;carglass.it (media 1,5-2,5 h sostituzione parabrezza) - cons. 19/12/2026
 lunotto;crepa;grave;1,75;carglass.it + masterglass.it (media 1,5-2,0 h sostituzione lunotto) - cons. 19/12/2026
