@@ -1,7 +1,5 @@
 # Riconoscimento dei danni con Gemini e sua valutazione
 
-> Bozza del 27/12. Le parti segnate con **[DA COMPLETARE]** aspettano le annotazioni.
-
 ## 1. Il modello e come lo usiamo
 
 Non addestriamo un modello nostro: usiamo Gemini tramite API, con la libreria `google-genai`. Il modello è
@@ -20,7 +18,9 @@ da 0 a 1000. La temperatura è quella predefinita.
 ## 2. Le foto
 
 Le foto vengono da **VehiDE** (versione 2, scaricata da Kaggle, licenza CC BY-NC 4.0), che contiene 13.622 immagini.
-**[DA COMPLETARE: citazione completa di Huynh et al.]**
+Citazione: Huynh N. T., Tran N. N. D., Huynh A. T., Hoang V.-D., Nguyen H. D. (2023). VehiDE Dataset: New dataset for
+Automatic vehicle damage detection in Car insurance. 15th International Conference on Knowledge and Systems
+Engineering (KSE), pp. 1-6. DOI: 10.1109/KSE59128.2023.10299490.
 
 Abbiamo sorteggiato le foto con un seme fisso (2026), così l'elenco si può rifare uguale, e le abbiamo guardate
 nell'ordine di sorteggio finché ne abbiamo avute 70 utilizzabili. La selezione è stata fatta con l'aiuto di un
@@ -41,8 +41,12 @@ Prima di inviare le foto copriamo le targhe (20 foto) e le scritte gialle stampa
 possono contenere targa o email. Le posizioni sono in `coperture.csv`; la copertura usa la classe `Foto` dell'app.
 Le foto coperte restano solo in memoria.
 
-**CarDD.** Avevamo previsto anche 100 foto del dataset CarDD (Wang et al., 2023), per cui serve il permesso degli
-autori. **[DA COMPLETARE: ricevuto o no. Se no: la valutazione usa solo le 70 foto di VehiDE.]**
+**CarDD.** Avevamo previsto anche 100 foto del dataset CarDD (Wang et al., 2023). Abbiamo ottenuto l'accesso al
+dataset, ma non l'autorizzazione a inviare le immagini a un servizio esterno, richiesta dalla licenza. La
+valutazione usa quindi solo le 70 foto di VehiDE.
+
+Citazione: Wang X., Li W., Wu Z. (2023). CarDD: A New Dataset for Vision-Based Car Damage Detection. IEEE
+Transactions on Intelligent Transportation Systems, 24(7), pp. 7202-7214. DOI: 10.1109/TITS.2023.3258480.
 
 ## 3. Le annotazioni
 
@@ -52,13 +56,9 @@ Chi ha scritto il prompt non annota. I disaccordi si risolvono insieme e il risu
 L'accordo tra i due si misura con il **kappa di Cohen**, per la gravità nella versione pesata. Si calcola sui danni
 segnati da entrambi, cioè con riquadri che hanno un IoU di almeno 0,3.
 
-| Misura | Valore |
-|---|---|
-| Danni segnati da entrambi | **[DA COMPLETARE]** |
-| Danni segnati da uno solo | **[DA COMPLETARE]** |
-| Kappa sulla parte | **[DA COMPLETARE]** |
-| Kappa sul tipo | **[DA COMPLETARE]** |
-| Kappa pesato sulla gravità | **[DA COMPLETARE]** |
+<!-- inizio kappa -->
+**[DA COMPLETARE dopo le annotazioni]**
+<!-- fine kappa -->
 
 ## 4. Come abbiamo fatto le prove
 
@@ -114,23 +114,18 @@ Rifacendo l'analisi le risposte non sono sempre le stesse:
 
 ### 6.4 Precisione, richiamo e allucinazioni
 
-**[DA COMPLETARE con le tabelle di `valutazione/tabelle/finali/`]**
-
-| Tipo | Precisione | Richiamo | F1 |
-|---|---|---|---|
-| ammaccatura | | | |
-| graffio | | | |
-| crepa | | | |
-| vetro rotto | | | |
-| faro rotto | | | |
-| tutti | | | |
+<!-- inizio precisione -->
+**[DA COMPLETARE dopo le annotazioni]**
+<!-- fine precisione -->
 
 ### 6.5 Confidenza
 
 La confidenza dichiarata è sempre alta: va da 75 a 100, con mediana 95, e il 74% dei danni ha almeno 90. L'avviso
 dell'app per i danni sotto il 50% (RS-18) non sarebbe mai comparso su queste foto.
 
-**[DA COMPLETARE: confronto tra confidenza e correttezza, per fasce.]**
+<!-- inizio confidenza -->
+**[DA COMPLETARE dopo le annotazioni]**
+<!-- fine confidenza -->
 
 ## 7. Limiti
 
@@ -149,7 +144,8 @@ Dalla cartella principale, con le foto preparate (`scegli_foto.py` e `seleziona_
 ```
 python -m valutazione.esegui 70
 python -m valutazione.accordo alessandro michele
-python -m valutazione.metriche
+streamlit run valutazione/annota.py      (scegliere "finali" e risolvere i disaccordi)
+python -m valutazione.completa_relazione
 ```
 
 `esegui` salta le prove già salvate in `risultati/`: per rifarle davvero la cartella va svuotata, e le chiamate si pagano.
