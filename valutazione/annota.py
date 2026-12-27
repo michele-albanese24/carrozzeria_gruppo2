@@ -112,7 +112,22 @@ def salva(file, righe):
     return True
 
 
-def aggiungi(file, foto, riquadro):
+def svuota():
+    # campi vuoti e riquadro cancellato, pronti per il danno successivo
+    st.session_state.parte = None
+    st.session_state.tipo = None
+    st.session_state.gravita = None
+    st.session_state.correzione = None
+    st.session_state.contatore += 1
+
+
+def cancella_riquadro():
+    # con un contatore nuovo il componente riparte senza riquadro
+    st.session_state.contatore += 1
+
+
+def aggiungi(file, foto, riquadro, posizione=None):
+    # con una posizione corregge quella riga, altrimenti ne aggiunge una nuova
     ymin, xmin, ymax, xmax = riquadro
     riga = {
         "foto": foto,
@@ -121,12 +136,22 @@ def aggiungi(file, foto, riquadro):
         "gravita": st.session_state.gravita,
         "ymin": ymin, "xmin": xmin, "ymax": ymax, "xmax": xmax,
     }
-    if salva(file, leggi(file) + [riga]):
-        # svuoto i campi per il danno successivo
-        st.session_state.parte = None
-        st.session_state.tipo = None
-        st.session_state.gravita = None
-        st.session_state.contatore += 1
+    righe = leggi(file)
+    if posizione is None:
+        righe.append(riga)
+    else:
+        righe[posizione] = riga
+    if salva(file, righe):
+        svuota()
+
+
+def correggi(annotatore, posizione, riga):
+    # rimetto nei campi il danno già salvato: il file cambia solo con "Salva correzione"
+    svuota()
+    st.session_state.parte = riga["parte"]
+    st.session_state.tipo = riga["tipo"]
+    st.session_state.gravita = riga["gravita"]
+    st.session_state.correzione = (annotatore, posizione)
 
 
 def elimina(file, posizione):
@@ -146,6 +171,7 @@ def vai_a(foto):
 
 st.set_page_config(page_title="Annotazione foto", layout="wide")
 st.session_state.setdefault("contatore", 0)
+st.session_state.setdefault("correzione", None)
 
 annotatore = st.sidebar.selectbox("Chi sei?", ANNOTATORI, index=None, placeholder="Scegli il tuo nome")
 if annotatore is None:
@@ -181,10 +207,16 @@ for nome, criterio in CRITERI_GRAVITA.items():
 # danni già salvati per questa foto, con la loro posizione nel file
 salvati = [(posizione, riga) for posizione, riga in enumerate(righe) if riga["foto"] == foto]
 
+# se cambio foto o persona, la correzione lasciata a metà si chiude senza salvare
+if st.session_state.correzione and st.session_state.correzione not in [(annotatore, p) for p, _ in salvati]:
+    svuota()
+in_correzione = st.session_state.correzione[1] if st.session_state.correzione else None
+
 # stessa preparazione dell'app: foto raddrizzata e al massimo 1600 pixel
 immagine = ImageOps.exif_transpose(Image.open(cartella_scelte / foto)).convert("RGB")
 immagine.thumbnail((1600, 1600))
-danni = [SimpleNamespace(riquadro=[int(r[c]) for c in ("ymin", "xmin", "ymax", "xmax")]) for _, r in salvati]
+riquadri = {p: [int(r[c]) for c in ("ymin", "xmin", "ymax", "xmax")] for p, r in salvati}
+danni = [SimpleNamespace(riquadro=q) for q in riquadri.values()]
 memoria = io.BytesIO()
 disegnaRiquadri(immagine, danni).save(memoria, format="JPEG", quality=90)
 indirizzo = "data:image/jpeg;base64," + base64.b64encode(memoria.getvalue()).decode()
@@ -194,22 +226,33 @@ colonna_foto, colonna_danno = st.columns([5, 2])
 with colonna_foto:
     # la chiave cambia a ogni foto e a ogni salvataggio: il riquadro riparte vuoto
     chiave = f"disegno_{foto}_{st.session_state.contatore}"
-    riquadro = st.session_state.get(chiave, {}).get("riquadro")
+    riquadro = st.session_state.get(chiave, {}).get("riquadro") or riquadri.get(in_correzione)
     risultato = disegno(key=chiave, data={"immagine": indirizzo, "riquadro": riquadro},
                         on_riquadro_change=lambda: None)
-    riquadro = risultato.riquadro
+    riquadro = risultato.riquadro or riquadri.get(in_correzione)
 
 with colonna_danno:
-    st.subheader("Nuovo danno")
-    if not riquadro:
+    st.subheader("Nuovo danno" if in_correzione is None else "Correggi il danno")
+    if riquadro:
+        st.caption("Riquadro sbagliato? Trascina di nuovo sulla foto: il nuovo sostituisce quello azzurro.")
+    else:
         st.caption("Trascina il mouse sulla foto attorno al danno.")
     parte = st.selectbox("Parte", get_args(Parte), index=None, key="parte", placeholder="Scegli la parte")
     tipo = st.selectbox("Tipo", get_args(Tipo), index=None, key="tipo", placeholder="Scegli il tipo")
     gravita = st.radio("Gravità", get_args(Gravita), index=None, key="gravita")
-    st.button("Aggiungi danno", type="primary", on_click=aggiungi, args=(file, foto, riquadro),
+    st.button("Aggiungi danno" if in_correzione is None else "Salva correzione", type="primary",
+              on_click=aggiungi, args=(file, foto, riquadro, in_correzione),
               disabled=not (riquadro and parte and tipo and gravita))
+    if in_correzione is not None:
+        st.button("Annulla", on_click=svuota)
+    elif riquadro:
+        st.button("Cancella riquadro", on_click=cancella_riquadro)
 
     st.subheader(f"Salvati: {len(salvati)}")
     for numero, (posizione, riga) in enumerate(salvati, start=1):
         st.write(f"{numero}. {riga['parte']}, {riga['tipo']}, {riga['gravita']}")
-        st.button(f"Elimina il {numero}", key=f"elimina_{posizione}", on_click=elimina, args=(file, posizione))
+        with st.container(horizontal=True):
+            st.button(f"Correggi il {numero}", key=f"correggi_{posizione}", on_click=correggi,
+                      args=(annotatore, posizione, riga), disabled=in_correzione is not None)
+            st.button(f"Elimina il {numero}", key=f"elimina_{posizione}", on_click=elimina,
+                      args=(file, posizione), disabled=in_correzione is not None)
