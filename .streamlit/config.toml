@@ -1,0 +1,16 @@
+# aspetto di CarrozzerIA: il verde delle auto sportive inglesi
+[theme]
+base = "light"
+primaryColor = "#1E4D3B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EDF2EF"
+textColor = "#1D2723"
+borderColor = "#C3D0C9"
+baseRadius = "0.4rem"
+# Palatino c'è già su Windows e Mac: non si scarica niente.
+# Per i testi resta il carattere di Streamlit, regolare e uguale su tutti i computer
+headingFont = "'Palatino Linotype', Palatino, serif"
+
+# toglie il pulsante "Deploy" di Streamlit, che qui non serve
+[client]
+toolbarMode = "minimal"
