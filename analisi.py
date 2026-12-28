@@ -3,14 +3,14 @@ Classe Analisi (come nel diagramma delle classi): unisce i tre moduli.
 Tiene insieme le foto, i danni trovati in ogni foto e il totale del preventivo.
 """
 
-from datetime import date
+from datetime import date, datetime
 
 from modelli import Danno
 from modulo_foto.foto import Foto
 from modulo_gemini import riquadri
 from modulo_gemini.prompt import costruisciPrompt
 from modulo_gemini.servizio_gemini import ServizioGemini, ErroreAnalisi, analizzaConRiprova
-from modulo_preventivo.archivio import Archivio
+from modulo_preventivo.archivio import Archivio, CasoConfermato
 from modulo_preventivo.listino_tempario import ListinoTempario
 
 MAX_FOTO = 5   # RU-01: da 1 a 5 foto per analisi
@@ -108,3 +108,33 @@ class Analisi:
                 if danno.isStimabile():
                     self.totale += danno.costoStimato
         return self.totale
+
+    def conferma(self):
+        """Salva nell'archivio un caso per ogni danno, senza foto (RS-32, RS-34)."""
+        momento = datetime.now().strftime("%Y-%m-%d %H:%M")
+        for danni in self.danniPerFoto:
+            for danno in danni:
+                caso = CasoConfermato(
+                    data=momento,
+                    parte=danno.parte,
+                    tipo=danno.tipo,
+                    gravita=danno.gravita,
+                    confidenza=danno.confidenza,
+                    costoStimato=danno.costoStimato,       # None se non stimabile
+                    costoEffettivo=danno.costoEffettivo,   # None se l'utente non lo scrive
+                )
+                self.archivio.salvaCaso(caso)
+        # svuoto l'analisi: se si preme due volte Conferma non salvo due volte
+        self.svuota()
+
+    def scarta(self):
+        """Butta via l'analisi senza salvare niente (RS-35)."""
+        self.svuota()
+
+    def svuota(self):
+        """Toglie foto, danni e totale: l'analisi torna come appena creata."""
+        self.foto = []
+        self.danniPerFoto = []
+        self.fotoConRiquadri = []
+        self.totale = 0.0
+        self.messaggioErrore = ""
