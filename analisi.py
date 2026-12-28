@@ -7,6 +7,9 @@ from datetime import date
 
 from modelli import Danno
 from modulo_foto.foto import Foto
+from modulo_gemini import riquadri
+from modulo_gemini.prompt import costruisciPrompt
+from modulo_gemini.servizio_gemini import ServizioGemini, ErroreAnalisi, analizzaConRiprova
 from modulo_preventivo.archivio import Archivio
 from modulo_preventivo.listino_tempario import ListinoTempario
 
@@ -22,8 +25,12 @@ class Analisi:
         self.foto = []
         # una lista di danni per ogni foto: danniPerFoto[0] sono i danni della prima foto
         self.danniPerFoto = []
+        # le foto con i riquadri disegnati, nello stesso ordine
+        self.fotoConRiquadri = []
+        self.messaggioErrore = ""
 
-        # gli "attrezzi" che servono per i costi e per i casi simili
+        # gli "attrezzi" che servono per l'analisi, i costi e i casi simili
+        self.servizioGemini = ServizioGemini()
         self.listinoTempario = listinoTempario
         self.archivio = archivio
 
@@ -33,7 +40,50 @@ class Analisi:
             raise ValueError(f"Servono da 1 a {MAX_FOTO} foto, ne sono arrivate {len(foto)}.")
         self.foto = foto
         self.danniPerFoto = []
+        self.fotoConRiquadri = []
         self.totale = 0.0
+
+    def avviaAnalisi(self) -> bool:
+        """Manda le foto a Gemini una alla volta, poi calcola costi, riquadri e totale.
+        Ritorna False se qualcosa va storto, con il motivo in messaggioErrore."""
+        # cancello i risultati di prima
+        self.danniPerFoto = []
+        self.fotoConRiquadri = []
+        self.totale = 0.0
+        self.messaggioErrore = ""
+
+        if not self.foto:
+            self.messaggioErrore = "Non c'è nessuna foto: caricane almeno una e riprova."
+            return False
+
+        prompt = costruisciPrompt()
+        risultati = []
+        try:
+            for foto in self.foto:
+                foto.ridimensiona()   # se è già abbastanza piccola non cambia niente
+                risultati.append(analizzaConRiprova(self.servizioGemini, foto, prompt))
+        except ErroreAnalisi as errore:
+            # se una foto fallisce non tengo niente: meglio nessun preventivo che uno a metà
+            self.messaggioErrore = str(errore)
+            return False
+
+        self.danniPerFoto = risultati
+        for danni in self.danniPerFoto:
+            for danno in danni:
+                self.stimaDanno(danno)
+        self.disegnaRiquadri()
+        self.calcolaTotale()
+        return True
+
+    def disegnaRiquadri(self):
+        """Prepara per ogni foto una copia con i riquadri numerati (RS-17).
+        I numeri continuano da una foto all'altra."""
+        self.fotoConRiquadri = []
+        numero = 1
+        for foto, danni in zip(self.foto, self.danniPerFoto):
+            immagine = riquadri.disegnaRiquadri(foto.immagineCoperta, danni, numero)
+            self.fotoConRiquadri.append(immagine)
+            numero += len(danni)
 
     def stimaDanno(self, danno: Danno):
         """Calcola il costo di un danno e lo confronta con i casi simili dell'archivio."""
