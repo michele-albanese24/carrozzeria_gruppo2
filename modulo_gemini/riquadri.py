@@ -5,6 +5,10 @@ def convertiInPixel(riquadro, larghezza, altezza):
     #Converte un riquadro di Gemini (scala 0-1000) in pixel della foto.
     ymin, xmin, ymax, xmax = riquadro
 
+    # se Gemini scambia gli angoli li rimetto in ordine, altrimenti Pillow dà errore
+    ymin, ymax = min(ymin, ymax), max(ymin, ymax)
+    xmin, xmax = min(xmin, xmax), max(xmin, xmax)
+
     # Proporzione: valore / 1000 = pixel / dimensione della foto.
     # Le x si calcolano sulla larghezza, le y sull'altezza.
     sinistra = int(xmin * larghezza / 1000)
