@@ -51,14 +51,26 @@ Transactions on Intelligent Transportation Systems, 24(7), pp. 7202-7214. DOI: 1
 ## 3. Le annotazioni
 
 Due persone del gruppo annotano le 70 foto separatamente, senza vedere il lavoro dell'altra né le risposte di Gemini.
-Chi ha scritto il prompt non annota. I disaccordi si risolvono insieme e il risultato è il riferimento per le metriche.
+Chi ha scritto il prompt non annota. I due annotatori hanno risolto i disaccordi insieme, con una pagina che mostra
+i due riquadri sulla stessa foto (`risolvi.py`); ogni decisione è salvata in `decisioni.csv`. Il risultato,
+`finali.csv`, è il riferimento per le metriche.
 
 L'accordo tra i due si misura con il **kappa di Cohen**, per la gravità nella versione pesata. Si calcola sui danni
 segnati da entrambi, cioè con riquadri che hanno un IoU di almeno 0,3.
 
 <!-- inizio kappa -->
-**[DA COMPLETARE dopo le annotazioni]**
+| Misura | Valore |
+|---|---|
+| Danni segnati da entrambi | 55 |
+| Danni segnati solo da alessandro | 23 |
+| Danni segnati solo da michele | 29 |
+| Kappa sulla parte | 0,51 |
+| Kappa sul tipo | 0,46 |
+| Kappa pesato sulla gravità | 0,43 |
 <!-- fine kappa -->
+
+Un kappa tra 0,41 e 0,60 si considera di solito un accordo moderato (scala di Landis e Koch, 1977): anche due persone,
+sulle stesse foto, spesso non danno la stessa risposta.
 
 ## 4. Come abbiamo fatto le prove
 
@@ -115,8 +127,33 @@ Rifacendo l'analisi le risposte non sono sempre le stesse:
 ### 6.4 Precisione, richiamo e allucinazioni
 
 <!-- inizio precisione -->
-**[DA COMPLETARE dopo le annotazioni]**
+Foto confrontate: 70 su 70.
+
+Per tipo di danno, con soglia 0,5:
+
+| Tipo | Precisione | Richiamo | F1 |
+|---|---|---|---|
+| ammaccatura | 0,23 | 0,19 | 0,21 |
+| graffio | 0,02 | 0,02 | 0,02 |
+| crepa | 0,05 | 0,11 | 0,07 |
+| vetro rotto | 0,60 | 0,56 | 0,58 |
+| faro rotto | 0,35 | 0,53 | 0,42 |
+| pneumatico a terra | - | - | - |
+| tutti | 0,23 | 0,27 | 0,24 |
+
+Confronto tra le due soglie (parte e gravità giuste sono contate sui danni giusti):
+
+| Soglia IoU | Precisione | Richiamo | F1 | Allucinazioni | Tipo sbagliato | Parte giusta | Gravità giusta |
+|---|---|---|---|---|---|---|---|
+| 0,50 | 0,23 | 0,27 | 0,24 | 228 (64%) | 45 | 80% | 80% |
+| 0,30 | 0,39 | 0,45 | 0,42 | 142 (40%) | 74 | 72% | 78% |
 <!-- fine precisione -->
+
+Gemini va meglio su vetri e fari rotti e molto peggio su graffi e crepe. Con la soglia 0,3 i risultati migliorano
+molto: spesso indica la zona giusta, ma con un riquadro impreciso. Contando anche i danni a cui dà il tipo sbagliato,
+con questa soglia trova il punto di circa 7 danni annotati su 10, e lì il tipo è giusto circa due volte su tre. Anche
+i due annotatori, tra loro, si sono trovati sullo stesso punto in circa 7 casi su 10; il confronto è solo indicativo,
+perché il riferimento non è lo stesso.
 
 ### 6.5 Confidenza
 
@@ -124,8 +161,15 @@ La confidenza dichiarata è sempre alta: va da 75 a 100, con mediana 95, e il 74
 dell'app per i danni sotto il 50% (RS-18) non sarebbe mai comparso su queste foto.
 
 <!-- inizio confidenza -->
-**[DA COMPLETARE dopo le annotazioni]**
+| Confidenza dichiarata | Danni | Media | Giusti (soglia 0,5) |
+|---|---|---|---|
+| 70-79 | 9 | 75 | 0% |
+| 80-89 | 82 | 85 | 8% |
+| 90-100 | 263 | 95 | 28% |
 <!-- fine confidenza -->
+
+Gemini è troppo sicuro di sé: la quota di danni giusti cresce con la confidenza, ma resta molto più bassa del valore
+dichiarato. La confidenza quindi non va letta come una probabilità.
 
 ## 7. Limiti
 
@@ -133,7 +177,7 @@ dell'app per i danni sotto il 50% (RS-18) non sarebbe mai comparso su queste fot
   segni a mano.
 - Non ci sono foto di auto integre, quindi non sappiamo se Gemini inventa danni su un'auto sana.
 - Le foto vengono da un solo dataset e 70 sono poche, soprattutto per i singoli tipi di danno.
-- Chi annota non è un perito: il riferimento può contenere errori.
+- Chi annota non è un perito e l'accordo tra i due è solo moderato: il riferimento può contenere errori.
 - Le prove sono state fatte in un solo giorno, con un solo modello e un solo prompt. Il modello del fornitore può
   cambiare nel tempo.
 
@@ -144,7 +188,7 @@ Dalla cartella principale, con le foto preparate (`scegli_foto.py` e `seleziona_
 ```
 python -m valutazione.esegui 70
 python -m valutazione.accordo alessandro michele
-streamlit run valutazione/annota.py      (scegliere "finali" e risolvere i disaccordi)
+streamlit run valutazione/risolvi.py     (risolvere i disaccordi, crea finali.csv)
 python -m valutazione.completa_relazione
 ```
 
