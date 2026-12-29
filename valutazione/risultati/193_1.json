@@ -1,0 +1,22 @@
+{
+  "foto": "193.jpg",
+  "ripetizione": 1,
+  "impostazioni": {
+    "lato_massimo_pixel": 1600,
+    "qualita_jpeg": 90,
+    "formato_risposta": "application/json con schema RispostaGemini",
+    "temperatura": "predefinita"
+  },
+  "chiamate": [
+    {
+      "data": "2026-12-23T21:28:51.352249",
+      "modello": "gemini-3.8-flash",
+      "prompt": "Sei un perito di carrozzeria. Osserva la foto di un'auto e cerca i danni visibili.\nPer ogni danno indica:\n- parte: scegli solo tra queste: paraurti anteriore, paraurti posteriore, cofano, portellone posteriore, parafango anteriore, parafango posteriore, portiera anteriore, portiera posteriore, specchietto retrovisore, faro anteriore, fanale posteriore, parabrezza, lunotto, finestrino laterale, tetto, cerchio, pneumatico\n- tipo: scegli solo tra questi: ammaccatura, graffio, crepa, vetro rotto, faro rotto, pneumatico a terra\n- gravita: scegli tra lieve, moderato e grave, secondo questi criteri:\n- lieve: piccoli graffi o ammaccature che non alterano in maniera significativa la sicurezza o l'estetica dell'auto\n- moderato: grandi ammaccature o il danneggiamento di piu' componenti\n- grave: danni strutturali o meccanici che compromettono la sicurezza e il valore dell'auto in maniera significativa\n\n- riquadro: la zona del danno nel formato [ymin, xmin, ymax, xmax], con numeri interi da 0 a 1000\n- confidenza: quanto sei sicuro, con un numero intero da 0 a 100\nIndica un riquadro per ogni danno, anche se i danni si sovrappongono.\nSe nella foto non ci sono danni, restituisci una lista di danni vuota.",
+      "risposta": "{\n  \"danni\": [\n    {\n      \"parte\": \"paraurti anteriore\",\n      \"tipo\": \"crepa\",\n      \"gravita\": \"moderato\",\n      \"riquadro\": [447, 319, 603, 575],\n      \"confidenza\": 95\n    },\n    {\n      \"parte\": \"paraurti anteriore\",\n      \"tipo\": \"graffio\",\n      \"gravita\": \"lieve\",\n      \"riquadro\": [418, 260, 621, 576],\n      \"confidenza\": 88\n    },\n    {\n      \"parte\": \"paraurti anteriore\",\n      \"tipo\": \"graffio\",\n      \"gravita\": \"lieve\",\n      \"riquadro\": [709, 824, 829, 998],\n      \"confidenza\": 75\n    }\n  ]\n}",
+      "token_ingresso": 1402,
+      "token_uscita": 234,
+      "token_ragionamento": 762,
+      "formato_valido": true
+    }
+  ]
+}

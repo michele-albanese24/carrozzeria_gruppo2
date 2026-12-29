@@ -1,0 +1,104 @@
+caso;scelta;foto;parte;tipo;gravita;ymin;xmin;ymax;xmax
+005.jpg [532, 491, 703, 623] -;alessandro;005.jpg;paraurti posteriore;graffio;lieve;532;491;703;623
+005.jpg - [553, 325, 845, 689];michele;005.jpg;paraurti posteriore;graffio;lieve;553;325;845;689
+016.jpg [99, 70, 921, 910] [318, 107, 912, 816];michele;016.jpg;parabrezza;vetro rotto;moderato;318;107;912;816
+018.jpg [106, 36, 742, 445] [68, 0, 765, 799];michele;018.jpg;paraurti anteriore;ammaccatura;grave;68;0;765;799
+018.jpg - [284, 183, 686, 734];michele;018.jpg;parafango anteriore;ammaccatura;grave;284;183;686;734
+019.jpg [13, 29, 936, 918] [23, 26, 1000, 916];alessandro;019.jpg;parabrezza;vetro rotto;grave;13;29;936;918
+025.jpg [62, 103, 829, 818] [117, 102, 482, 582];michele;025.jpg;parafango anteriore;ammaccatura;moderato;117;102;482;582
+029.jpg [249, 361, 807, 801] -;alessandro;029.jpg;cofano;ammaccatura;lieve;249;361;807;801
+029.jpg - [422, 206, 635, 744];scartato;029.jpg;;;;;;;
+029.jpg - [618, 335, 1000, 1000];michele;029.jpg;faro anteriore;vetro rotto;grave;618;335;1000;1000
+033.jpg [145, 306, 690, 620] [205, 264, 754, 729];michele;033.jpg;specchietto retrovisore;crepa;grave;205;264;754;729
+034.jpg [166, 263, 875, 616] [202, 183, 692, 823];alessandro;034.jpg;parabrezza;crepa;grave;166;263;875;616
+045.jpg [129, 0, 998, 936] [59, 18, 971, 945];michele;045.jpg;lunotto;vetro rotto;grave;59;18;971;945
+060.jpg [341, 318, 539, 668] [300, 335, 737, 666];michele;060.jpg;cofano;ammaccatura;moderato;300;335;737;666
+061.jpg [356, 338, 915, 1000] [219, 424, 733, 976];michele;061.jpg;paraurti anteriore;ammaccatura;moderato;219;424;733;976
+061.jpg - [652, 503, 944, 955];michele;061.jpg;faro anteriore;vetro rotto;grave;652;503;944;955
+067.jpg [320, 124, 688, 835] [368, 196, 781, 800];michele;067.jpg;lunotto;vetro rotto;moderato;368;196;781;800
+068.jpg [158, 215, 618, 832] [97, 142, 1000, 943];michele;068.jpg;lunotto;vetro rotto;grave;97;142;1000;943
+069.jpg [98, 220, 792, 844] [56, 53, 666, 816];alessandro;069.jpg;faro anteriore;faro rotto;grave;98;220;792;844
+069.jpg - [706, 89, 1000, 938];michele;069.jpg;paraurti anteriore;ammaccatura;moderato;706;89;1000;938
+082.jpg [250, 308, 724, 783] [168, 241, 723, 866];alessandro;082.jpg;specchietto retrovisore;ammaccatura;moderato;250;308;724;783
+084.jpg [332, 656, 467, 747] [300, 653, 506, 732];alessandro;084.jpg;specchietto retrovisore;ammaccatura;grave;332;656;467;747
+084.jpg [466, 605, 551, 656] -;alessandro;084.jpg;paraurti anteriore;ammaccatura;lieve;466;605;551;656
+085.jpg [293, 355, 644, 701] [330, 193, 801, 739];alessandro;085.jpg;fanale posteriore;faro rotto;moderato;293;355;644;701
+087.jpg [301, 478, 751, 913] [425, 175, 815, 798];alessandro;087.jpg;fanale posteriore;faro rotto;moderato;301;478;751;913
+100.jpg [158, 140, 765, 728] [191, 155, 676, 701];alessandro;100.jpg;specchietto retrovisore;vetro rotto;moderato;158;140;765;728
+106.jpg [322, 134, 642, 932] [246, 127, 767, 910];michele;106.jpg;parafango posteriore;graffio;lieve;246;127;767;910
+107.jpg [270, 20, 967, 603] [171, 107, 930, 752];alessandro;107.jpg;faro anteriore;faro rotto;grave;270;20;967;603
+108.jpg [644, 279, 890, 520] -;alessandro;108.jpg;parafango posteriore;graffio;lieve;644;279;890;520
+108.jpg - [534, 429, 883, 897];michele;108.jpg;paraurti posteriore;graffio;lieve;534;429;883;897
+118.jpg [170, 259, 532, 566] [129, 219, 463, 551];alessandro;118.jpg;parafango anteriore;ammaccatura;grave;170;259;532;566
+119.jpg [64, 132, 792, 860] [74, 104, 751, 699];michele;119.jpg;parafango anteriore;crepa;grave;74;104;751;699
+119.jpg - [563, 417, 1000, 963];michele;119.jpg;paraurti anteriore;ammaccatura;moderato;563;417;1000;963
+120.jpg [56, 403, 697, 607] [171, 340, 679, 633];michele;120.jpg;paraurti posteriore;ammaccatura;lieve;171;340;679;633
+125.jpg [108, 279, 963, 811] [222, 160, 1000, 950];michele;125.jpg;lunotto;vetro rotto;grave;222;160;1000;950
+126.jpg [331, 345, 707, 484] [313, 330, 676, 531];alessandro;126.jpg;fanale posteriore;faro rotto;grave;331;345;707;484
+129.jpg [484, 195, 751, 728] [473, 140, 855, 544];michele;129.jpg;paraurti anteriore;ammaccatura;grave;473;140;855;544
+138.jpg [270, 136, 898, 948] [286, 158, 1000, 828];michele;138.jpg;lunotto;vetro rotto;moderato;286;158;1000;828
+158.jpg [183, 341, 936, 1000] [242, 104, 1000, 927];michele;158.jpg;paraurti anteriore;ammaccatura;moderato;242;104;1000;927
+158.jpg - [42, 325, 564, 1000];michele;158.jpg;cofano;ammaccatura;grave;42;325;564;1000
+158.jpg - [554, 643, 767, 991];michele;158.jpg;faro anteriore;vetro rotto;moderato;554;643;767;991
+160.jpg [285, 17, 952, 816] [141, 114, 974, 846];alessandro;160.jpg;specchietto retrovisore;ammaccatura;grave;285;17;952;816
+163.jpg [266, 171, 663, 676] -;alessandro;163.jpg;parabrezza;graffio;grave;266;171;663;676
+163.jpg - [368, 203, 954, 922];scartato;163.jpg;;;;;;;
+174.jpg [233, 560, 407, 771] [252, 562, 520, 818];alessandro;174.jpg;fanale posteriore;faro rotto;grave;233;560;407;771
+174.jpg [514, 598, 867, 689] -;alessandro;174.jpg;parafango posteriore;ammaccatura;moderato;514;598;867;689
+174.jpg - [506, 503, 940, 838];michele;174.jpg;paraurti posteriore;ammaccatura;moderato;506;503;940;838
+188.jpg [100, 345, 276, 746] [69, 399, 357, 678];alessandro;188.jpg;parabrezza;vetro rotto;grave;100;345;276;746
+190.jpg [71, 254, 900, 855] [208, 244, 1000, 945];alessandro;190.jpg;parabrezza;graffio;moderato;71;254;900;855
+193.jpg [156, 377, 746, 610] -;scartato;193.jpg;;;;;;;
+193.jpg - [313, 175, 974, 935];michele;193.jpg;parafango anteriore;ammaccatura;moderato;313;175;974;935
+194.jpg [318, 352, 725, 740] [242, 493, 713, 943];michele;194.jpg;paraurti anteriore;crepa;lieve;242;493;713;943
+200.jpg [144, 208, 927, 497] [233, 239, 861, 770];michele;200.jpg;fanale posteriore;faro rotto;lieve;233;239;861;770
+202.jpg [597, 431, 732, 655] -;alessandro;202.jpg;fanale posteriore;ammaccatura;moderato;597;431;732;655
+202.jpg - [208, 249, 1000, 905];michele;202.jpg;fanale posteriore;faro rotto;lieve;208;249;1000;905
+205.jpg [357, 506, 719, 691] -;alessandro;205.jpg;parafango anteriore;graffio;lieve;357;506;719;691
+205.jpg - [107, 277, 957, 879];michele;205.jpg;paraurti posteriore;graffio;lieve;107;277;957;879
+211.jpg [239, 256, 796, 922] [219, 252, 828, 981];michele;211.jpg;paraurti anteriore;graffio;lieve;219;252;828;981
+220.jpg [17, 269, 276, 866] -;alessandro;220.jpg;parafango posteriore;ammaccatura;grave;17;269;276;866
+220.jpg [760, 189, 915, 804] -;alessandro;220.jpg;parafango posteriore;ammaccatura;grave;760;189;915;804
+220.jpg - [42, 18, 981, 1000];michele;220.jpg;paraurti posteriore;crepa;moderato;42;18;981;1000
+225.jpg [303, 126, 1000, 750] [25, 51, 964, 760];alessandro;225.jpg;fanale posteriore;faro rotto;grave;303;126;1000;750
+245.jpg [355, 311, 582, 747] [388, 340, 720, 869];alessandro;245.jpg;fanale posteriore;graffio;lieve;355;311;582;747
+250.jpg [494, 324, 675, 550] [449, 211, 689, 643];alessandro;250.jpg;faro anteriore;faro rotto;grave;494;324;675;550
+250.jpg [690, 268, 973, 510] -;alessandro;250.jpg;parafango anteriore;ammaccatura;grave;690;268;973;510
+250.jpg - [581, 86, 981, 711];michele;250.jpg;paraurti anteriore;crepa;moderato;581;86;981;711
+254.jpg [94, 199, 960, 1000] [59, 318, 974, 1000];alessandro;254.jpg;parabrezza;vetro rotto;grave;94;199;960;1000
+277.jpg [134, 261, 294, 493] [132, 244, 262, 549];alessandro;277.jpg;specchietto retrovisore;ammaccatura;grave;134;261;294;493
+282.jpg [489, 507, 867, 668] [378, 551, 808, 785];michele;282.jpg;paraurti posteriore;graffio;moderato;378;551;808;785
+286.jpg [168, 208, 549, 478] -;alessandro;286.jpg;specchietto retrovisore;ammaccatura;moderato;168;208;549;478
+286.jpg - [59, 249, 889, 917];michele;286.jpg;specchietto retrovisore;ammaccatura;moderato;59;249;889;917
+298.jpg [239, 373, 572, 568] -;alessandro;298.jpg;specchietto retrovisore;graffio;lieve;239;373;572;568
+298.jpg - [168, 168, 727, 775];michele;298.jpg;specchietto retrovisore;vetro rotto;lieve;168;168;727;775
+302.jpg [681, 425, 966, 887] -;alessandro;302.jpg;parafango anteriore;ammaccatura;grave;681;425;966;887
+302.jpg [409, 432, 632, 790] -;alessandro;302.jpg;faro anteriore;faro rotto;grave;409;432;632;790
+302.jpg [167, 691, 397, 1000] -;alessandro;302.jpg;cofano;ammaccatura;grave;167;691;397;1000
+302.jpg - [130, 361, 903, 986];michele;302.jpg;parafango anteriore;crepa;grave;130;361;903;986
+302.jpg - [191, 800, 883, 1000];michele;302.jpg;cofano;crepa;grave;191;800;883;1000
+313.jpg [497, 250, 541, 634] -;alessandro;313.jpg;paraurti posteriore;graffio;lieve;497;250;541;634
+313.jpg - [385, 180, 771, 727];michele;313.jpg;paraurti anteriore;graffio;lieve;385;180;771;727
+316.jpg [126, 328, 745, 656] [124, 315, 828, 653];michele;316.jpg;finestrino laterale;vetro rotto;moderato;124;315;828;653
+321.jpg [407, 82, 776, 351] [439, 56, 784, 302];alessandro;321.jpg;parafango anteriore;graffio;moderato;407;82;776;351
+332.jpg [191, 766, 954, 928] [279, 694, 832, 976];alessandro;332.jpg;fanale posteriore;faro rotto;grave;191;766;954;928
+332.jpg - [520, 508, 933, 772];michele;332.jpg;paraurti posteriore;ammaccatura;lieve;520;508;933;772
+335.jpg [295, 423, 752, 673] -;alessandro;335.jpg;faro anteriore;graffio;lieve;295;423;752;673
+335.jpg - [115, 254, 1000, 722];michele;335.jpg;faro anteriore;crepa;moderato;115;254;1000;722
+336.jpg [357, 390, 489, 569] -;alessandro;336.jpg;faro anteriore;faro rotto;moderato;357;390;489;569
+336.jpg - [452, 394, 520, 572];michele;336.jpg;paraurti anteriore;graffio;lieve;452;394;520;572
+337.jpg [465, 393, 768, 676] [449, 338, 905, 666];michele;337.jpg;parabrezza;graffio;lieve;449;338;905;666
+341.jpg [345, 363, 545, 628] [253, 358, 575, 706];alessandro;341.jpg;fanale posteriore;faro rotto;moderato;345;363;545;628
+348.jpg [238, 444, 649, 1000] [111, 114, 813, 1000];michele;348.jpg;paraurti anteriore;crepa;grave;111;114;813;1000
+348.jpg - [10, 84, 424, 315];michele;348.jpg;parafango anteriore;crepa;moderato;10;84;424;315
+353.jpg [538, 6, 1000, 384] [750, 142, 1000, 460];michele;353.jpg;paraurti anteriore;ammaccatura;moderato;750;142;1000;460
+353.jpg - [205, 13, 693, 440];michele;353.jpg;cofano;ammaccatura;moderato;205;13;693;440
+355.jpg [398, 112, 478, 553] [382, 117, 504, 589];michele;355.jpg;cofano;ammaccatura;moderato;382;117;504;589
+357.jpg [154, 491, 891, 909] [102, 412, 1000, 938];michele;357.jpg;specchietto retrovisore;crepa;grave;102;412;1000;938
+359.jpg [757, 623, 894, 740] -;alessandro;359.jpg;parafango posteriore;graffio;lieve;757;623;894;740
+359.jpg - [700, 442, 927, 717];scartato;359.jpg;;;;;;;
+373.jpg [520, 154, 545, 323] -;alessandro;373.jpg;faro anteriore;faro rotto;grave;520;154;545;323
+373.jpg [575, 141, 636, 306] -;alessandro;373.jpg;parafango anteriore;ammaccatura;grave;575;141;636;306
+373.jpg - [435, 104, 681, 396];scartato;373.jpg;;;;;;;
+374.jpg [104, 69, 942, 932] [93, 41, 950, 838];michele;374.jpg;parabrezza;vetro rotto;moderato;93;41;950;838
+381.jpg [250, 207, 750, 855] [154, 158, 866, 739];michele;381.jpg;fanale posteriore;faro rotto;moderato;154;158;866;739
