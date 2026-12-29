@@ -55,6 +55,10 @@ Chi ha scritto il prompt non annota. I due annotatori hanno risolto i disaccordi
 i due riquadri sulla stessa foto (`risolvi.py`); ogni decisione è salvata in `decisioni.csv`. Il risultato,
 `finali.csv`, è il riferimento per le metriche.
 
+In un secondo controllo, fatto dopo il primo calcolo dei risultati, abbiamo tolto 9 danni contati due volte: il
+riferimento è passato da 102 a 93 danni. Con la soglia 0,5 la precisione è rimasta 0,23 e il richiamo è passato da
+0,27 a 0,29.
+
 L'accordo tra i due si misura con il **kappa di Cohen**, per la gravità nella versione pesata. Si calcola sui danni
 segnati da entrambi, cioè con riquadri che hanno un IoU di almeno 0,3.
 
@@ -133,20 +137,20 @@ Per tipo di danno, con soglia 0,5:
 
 | Tipo | Precisione | Richiamo | F1 |
 |---|---|---|---|
-| ammaccatura | 0,23 | 0,19 | 0,21 |
+| ammaccatura | 0,23 | 0,21 | 0,22 |
 | graffio | 0,02 | 0,02 | 0,02 |
-| crepa | 0,05 | 0,11 | 0,07 |
+| crepa | 0,05 | 0,13 | 0,07 |
 | vetro rotto | 0,60 | 0,56 | 0,58 |
 | faro rotto | 0,35 | 0,53 | 0,42 |
 | pneumatico a terra | - | - | - |
-| tutti | 0,23 | 0,27 | 0,24 |
+| tutti | 0,23 | 0,29 | 0,26 |
 
 Confronto tra le due soglie (parte e gravità giuste sono contate sui danni giusti):
 
 | Soglia IoU | Precisione | Richiamo | F1 | Allucinazioni | Tipo sbagliato | Parte giusta | Gravità giusta |
 |---|---|---|---|---|---|---|---|
-| 0,50 | 0,23 | 0,27 | 0,24 | 228 (64%) | 45 | 80% | 80% |
-| 0,30 | 0,39 | 0,45 | 0,42 | 142 (40%) | 74 | 72% | 78% |
+| 0,50 | 0,23 | 0,29 | 0,26 | 234 (66%) | 39 | 80% | 80% |
+| 0,30 | 0,38 | 0,49 | 0,43 | 155 (44%) | 63 | 73% | 77% |
 <!-- fine precisione -->
 
 Gemini va meglio su vetri e fari rotti e molto peggio su graffi e crepe. Con la soglia 0,3 i risultati migliorano
