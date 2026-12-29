@@ -1,7 +1,6 @@
 foto;parte;tipo;gravita;ymin;xmin;ymax;xmax
 002.jpg;specchietto retrovisore;vetro rotto;moderato;65;79;776;837
 005.jpg;paraurti posteriore;graffio;lieve;532;491;703;623
-005.jpg;paraurti posteriore;graffio;lieve;553;325;845;689
 016.jpg;parabrezza;vetro rotto;moderato;318;107;912;816
 018.jpg;paraurti anteriore;ammaccatura;grave;68;0;765;799
 018.jpg;parafango anteriore;ammaccatura;grave;284;183;686;734
@@ -51,13 +50,10 @@ foto;parte;tipo;gravita;ymin;xmin;ymax;xmax
 193.jpg;parafango anteriore;ammaccatura;moderato;313;175;974;935
 194.jpg;paraurti anteriore;crepa;lieve;242;493;713;943
 200.jpg;fanale posteriore;faro rotto;lieve;233;239;861;770
-202.jpg;fanale posteriore;ammaccatura;moderato;597;431;732;655
 202.jpg;fanale posteriore;faro rotto;lieve;208;249;1000;905
 205.jpg;parafango anteriore;graffio;lieve;357;506;719;691
 205.jpg;paraurti posteriore;graffio;lieve;107;277;957;879
 211.jpg;paraurti anteriore;graffio;lieve;219;252;828;981
-220.jpg;parafango posteriore;ammaccatura;grave;17;269;276;866
-220.jpg;parafango posteriore;ammaccatura;grave;760;189;915;804
 220.jpg;paraurti posteriore;crepa;moderato;42;18;981;1000
 225.jpg;fanale posteriore;faro rotto;grave;303;126;1000;750
 245.jpg;fanale posteriore;graffio;lieve;355;311;582;747
@@ -67,22 +63,17 @@ foto;parte;tipo;gravita;ymin;xmin;ymax;xmax
 254.jpg;parabrezza;vetro rotto;grave;94;199;960;1000
 277.jpg;specchietto retrovisore;ammaccatura;grave;134;261;294;493
 282.jpg;paraurti posteriore;graffio;moderato;378;551;808;785
-286.jpg;specchietto retrovisore;ammaccatura;moderato;168;208;549;478
 286.jpg;specchietto retrovisore;ammaccatura;moderato;59;249;889;917
-298.jpg;specchietto retrovisore;graffio;lieve;239;373;572;568
 298.jpg;specchietto retrovisore;vetro rotto;lieve;168;168;727;775
 302.jpg;parafango anteriore;ammaccatura;grave;681;425;966;887
 302.jpg;faro anteriore;faro rotto;grave;409;432;632;790
 302.jpg;cofano;ammaccatura;grave;167;691;397;1000
-302.jpg;parafango anteriore;crepa;grave;130;361;903;986
-302.jpg;cofano;crepa;grave;191;800;883;1000
 313.jpg;paraurti posteriore;graffio;lieve;497;250;541;634
 313.jpg;paraurti anteriore;graffio;lieve;385;180;771;727
 316.jpg;finestrino laterale;vetro rotto;moderato;124;315;828;653
 321.jpg;parafango anteriore;graffio;moderato;407;82;776;351
 332.jpg;fanale posteriore;faro rotto;grave;191;766;954;928
 332.jpg;paraurti posteriore;ammaccatura;lieve;520;508;933;772
-335.jpg;faro anteriore;graffio;lieve;295;423;752;673
 335.jpg;faro anteriore;crepa;moderato;115;254;1000;722
 336.jpg;faro anteriore;faro rotto;moderato;357;390;489;569
 336.jpg;paraurti anteriore;graffio;lieve;452;394;520;572
