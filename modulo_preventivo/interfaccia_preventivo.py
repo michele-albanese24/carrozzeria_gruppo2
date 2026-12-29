@@ -193,7 +193,7 @@ def mostra_conferma_e_scarta(danni: list[Danno], archivio: Archivio) -> None:
             try:
                 costo = _analizza_costo_inserito(testi_costi[indice])
             except ValueError as errore:
-                st.error(f"Errore per {danno.parte}: {erro}")
+                st.error(f"Errore per {danno.parte}: {errore}")
                 return
 
             if costo is not None and not danno.inserisciCostoEffettivo(costo):

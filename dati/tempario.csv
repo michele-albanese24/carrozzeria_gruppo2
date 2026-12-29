@@ -50,13 +50,17 @@ portiera posteriore;ammaccatura;grave;5,00;epreventivo.it (sostituzione e vernic
 specchietto retrovisore;graffio;lieve;0,50;epreventivo.it (ritocco / smontaggio specchietto) - cons. 19/12/2026
 specchietto retrovisore;crepa;grave;0,50;epreventivo.it (sostituzione specchietto) - cons. 19/12/2026
 specchietto retrovisore;ammaccatura;grave;0,50;epreventivo.it (sostituzione specchietto) - cons. 19/12/2026
+specchietto retrovisore;vetro rotto;moderato;0,40;espertoautoricambi.it + ricambi-carrozzeria.com (sostituzione solo vetro, 15-30 min) - cons. 27/12/2026
 faro anteriore;crepa;grave;0,85;Riferimenti officina (sostituzione faro, media 45-60 min) - cons. 19/12/2026
+faro anteriore;faro rotto;lieve;0,85;espertoautoricambi.it + rif. officina (sostituzione faro base, 45-60 min) - cons. 27/12/2026
 faro anteriore;faro rotto;moderato;0,85;Riferimenti officina (sostituzione faro, media 45-60 min) - cons. 19/12/2026
 faro anteriore;faro rotto;grave;0,85;Riferimenti officina (sostituzione faro, media 45-60 min) - cons. 19/12/2026
 fanale posteriore;crepa;grave;0,85;Riferimenti officina (sostituzione fanale, media 45-60 min) - cons. 19/12/2026
+fanale posteriore;faro rotto;lieve;0,40;ricambi-carrozzeria.com (sostituzione rapida da bagagliaio, 15-30 min) - cons. 27/12/2026
 fanale posteriore;faro rotto;moderato;0,85;Riferimenti officina (sostituzione fanale, media 45-60 min) - cons. 19/12/2026
 fanale posteriore;faro rotto;grave;0,85;Riferimenti officina (sostituzione fanale, media 45-60 min) - cons. 19/12/2026
-parabrezza;crepa;lieve;1,50;carglass.it (sostituzione base senza ADAS) - cons. 19/12/2026
+parabrezza;crepa;lieve;0,50;carglass.it + doctorglass.com (riparazione scheggiatura con resina, ~30 min) - cons. 27/12/2026
+parabrezza;crepa;moderato;1,50;carglass.it + doctorglass.com (sostituzione standard senza ADAS per crepa estesa) - cons. 27/12/2026
 parabrezza;crepa;grave;2,00;carglass.it (media 1,5-2,5 h sostituzione parabrezza) - cons. 19/12/2026
 parabrezza;vetro rotto;grave;2,00;carglass.it (media 1,5-2,5 h sostituzione parabrezza) - cons. 19/12/2026
 lunotto;crepa;grave;1,75;carglass.it + masterglass.it (media 1,5-2,0 h sostituzione lunotto) - cons. 19/12/2026
@@ -70,3 +74,6 @@ pneumatico;pneumatico a terra;lieve;0,60;Riferimenti gommista (riparazione/cambi
 pneumatico;pneumatico a terra;moderato;0,60;Riferimenti gommista (riparazione/cambio, media 30-45 min) - cons. 19/12/2026
 pneumatico;pneumatico a terra;grave;0,60;Riferimenti gommista (cambio ed equilibratura, media 30-45 min) - cons. 19/12/2026
 pneumatico;crepa;grave;0,60;Riferimenti gommista (cambio ed equilibratura, media 30-45 min) - cons. 19/12/2026
+specchietto retrovisore;vetro rotto;moderato;0,5;Espertoautoricambi (15-30 min solo vetro, https://www.espertoautoricambi.it/magazine/come-risolvere-il-problema-dello-specchietto-retrovisore-esterno-staccato-guida-pratica-e-consigli-utili-7094) e ePreventivo.it 2026 (30 min sost. specchietto, https://www.epreventivo.it/tempi-di-lavoro-carrozziere) - consultato il 28/12/2026
+paraurti anteriore;crepa;lieve;1,5;Espertoautoricambi (fascia 1-2 h lavoro effettivo per crepa semplice in plastica, punto medio, dato non distinto ant/post, https://www.espertoautoricambi.it/magazine/riparazione-paraurti-in-plastica-costo-e-soluzioni-per-un-restauro-efficace-8101) - consultato il 28/12/2026
+paraurti posteriore;crepa;lieve;1,5;Espertoautoricambi (fascia 1-2 h lavoro effettivo per crepa semplice in plastica, punto medio, dato non distinto ant/post, https://www.espertoautoricambi.it/magazine/riparazione-paraurti-in-plastica-costo-e-soluzioni-per-un-restauro-efficace-8101) - consultato il 28/12/2026
