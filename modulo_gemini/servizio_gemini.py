@@ -92,7 +92,8 @@ def analizzaConRiprova(servizio, foto, prompt):
             raise
         except errors.APIError as e:
             # Gemini ha risposto con un errore: il codice dice qual è la causa
-            if e.code in (401, 403):
+            # per una chiave sbagliata o scaduta Gemini risponde 400, con scritto "API key"
+            if e.code in (401, 403) or (e.code == 400 and "API key" in str(e.message)):
                 causa = "La chiave di Gemini non è valida o non ha i permessi. Controlla il file .env."
             elif e.code == 429:
                 causa = "Troppe richieste a Gemini in poco tempo. Aspetta un minuto e riprova."
