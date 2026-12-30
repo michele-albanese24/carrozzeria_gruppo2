@@ -5,6 +5,7 @@ Avvio dalla cartella principale: streamlit run prova_preventivo.py
 
 import streamlit as st
 
+from analisi import Analisi
 from modelli import Danno
 from modulo_preventivo.archivio import Archivio
 from modulo_preventivo.interfaccia_preventivo import (
@@ -75,6 +76,10 @@ def main() -> None:
         )
         danno.confrontaConCasiSimili(casi_simili)
 
+    # i pulsanti Conferma e Scarta lavorano sull'analisi: qui ci metto i danni finti
+    analisi = Analisi(listino_tempario, archivio)
+    analisi.danniPerFoto = [danni]
+
     tab_preventivo, tab_archivio = st.tabs(["Preventivo", "Archivio"])
 
     with tab_preventivo:
@@ -82,7 +87,7 @@ def main() -> None:
             danni, listino_tempario.tariffaOraria, listino_tempario.fonteTariffa
         )
         mostra_casi_simili(danni)
-        mostra_conferma_e_scarta(danni, archivio)
+        mostra_conferma_e_scarta(danni, analisi)
 
     with tab_archivio:
         mostra_archivio(archivio)

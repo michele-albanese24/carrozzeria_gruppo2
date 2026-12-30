@@ -64,7 +64,7 @@ def mostraNuovaAnalisi(listino, archivio):
         st.error(analisi.messaggioErrore)
 
 
-def mostraRisultati(analisi, listino, archivio):
+def mostraRisultati(analisi, listino):
     # secondo passo: danni, preventivo, casi simili, conferma
     if st.session_state.pop("appenaFinita", False):
         st.html(TORNA_IN_CIMA, unsafe_allow_javascript=True)
@@ -97,7 +97,7 @@ def mostraRisultati(analisi, listino, archivio):
     mostra_preventivo(tuttiIDanni, listino.tariffaOraria, listino.fonteTariffa)
     mostra_casi_simili(tuttiIDanni)
     st.divider()
-    mostra_conferma_e_scarta(tuttiIDanni, archivio)
+    mostra_conferma_e_scarta(tuttiIDanni, analisi)
 
 
 if "analisi" not in st.session_state:
@@ -129,7 +129,7 @@ with sezioneAnalisi:
             st.info(testo)
 
     if st.session_state.analisi:
-        mostraRisultati(st.session_state.analisi, listino, archivio)
+        mostraRisultati(st.session_state.analisi, listino)
     else:
         mostraNuovaAnalisi(listino, archivio)
 

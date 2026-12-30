@@ -2,13 +2,12 @@
 interfaccia_preventivo.py - Componenti Streamlit per mostrare il preventivo e i casi simili.
 """
 
-from datetime import datetime
 from typing import Optional
 
 import streamlit as st
 
 from modelli import Danno
-from modulo_preventivo.archivio import Archivio, CasoConfermato
+from modulo_preventivo.archivio import Archivio
 
 
 def _formatta_euro(valore: float) -> str:
@@ -30,7 +29,7 @@ def _prepara_riga_preventivo(
 ) -> dict[str, str]:
     """Trasforma un Danno in una riga leggibile per la tabella del preventivo."""
     if danno.voceTempario is not None:
-        ore_testo = f"{danno.voceTempario.ore:.1f} h"
+        ore_testo = f"{danno.voceTempario.ore:.2f} h"
         fonte_ore = danno.voceTempario.fonte
     else:
         ore_testo = "Non trovato"
@@ -156,8 +155,9 @@ def _analizza_costo_inserito(testo: str) -> Optional[float]:
         ) from errore
 
 
-def mostra_conferma_e_scarta(danni: list[Danno], archivio: Archivio) -> None:
-    """Mostra il costo effettivo facoltativo e i pulsanti Conferma e Scarta."""
+def mostra_conferma_e_scarta(danni: list[Danno], analisi) -> None:
+    """Mostra il costo effettivo facoltativo e i pulsanti Conferma e Scarta.
+    Il salvataggio lo fa la classe Analisi: qui si controllano solo i costi scritti."""
     st.subheader("Conferma o scarta l'analisi")
 
     if not danni:
@@ -203,19 +203,7 @@ def mostra_conferma_e_scarta(danni: list[Danno], archivio: Archivio) -> None:
                 )
                 return
 
-        data_iso = datetime.now().strftime("%Y-%m-%d %H:%M")
-        for danno in danni:
-            caso = CasoConfermato(
-                data=data_iso,
-                parte=danno.parte,
-                tipo=danno.tipo,
-                gravita=danno.gravita,
-                confidenza=danno.confidenza,
-                costoStimato=danno.costoStimato,
-                costoEffettivo=danno.costoEffettivo,
-            )
-            archivio.salvaCaso(caso)
-
+        analisi.conferma()
         st.session_state["messaggio_preventivo"] = (
             "success",
             f"Analisi confermata: salvati {len(danni)} casi in archivio.",
@@ -223,6 +211,7 @@ def mostra_conferma_e_scarta(danni: list[Danno], archivio: Archivio) -> None:
         st.rerun()
 
     if scarta_premuto:
+        analisi.scarta()
         st.session_state["messaggio_preventivo"] = (
             "info",
             "Analisi scartata: nessun caso è stato salvato in archivio.",
