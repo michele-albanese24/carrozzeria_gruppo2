@@ -1,26 +1,15 @@
 """
-modelli.py - IL CONTRATTO COMUNE tra i tre moduli di CarrozzerIA.
-
-Questo file e' condiviso da tutto il gruppo:
-- contiene le liste dei valori ammessi (parti, tipi di danno, gravita');
-- contiene il formato della risposta di Gemini (DannoGemini, RispostaGemini);
-- contiene la classe Danno, usata da tutti i moduli.
-
-Si modifica SOLO dopo averne parlato nel gruppo.
-Unica eccezione: i metodi della classe Danno, che implementa Alessandro
-(modulo preventivo) nel suo branch.
-
-I nomi seguono il diagramma delle classi consegnato (docs/uml/classi.puml).
+Contratto comune tra i tre moduli: valori ammessi (parti, tipi di danno, gravita'),
+formato della risposta di Gemini e classe Danno.
+I nomi seguono il diagramma delle classi (docs/uml/classi.puml).
 """
 
 from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
-# ---------------------------------------------------------------------------
 # Valori ammessi (dai requisiti consegnati il 18 novembre 2026)
 # Non ricopiare queste liste altrove: importale da qui.
-# ---------------------------------------------------------------------------
 
 Parte = Literal[
     "paraurti anteriore", "paraurti posteriore", "cofano",
@@ -49,11 +38,9 @@ CRITERI_GRAVITA = {
 SOGLIA_CONFIDENZA_BASSA = 50  # sotto questo valore: avviso "da controllare"
 
 
-# ---------------------------------------------------------------------------
 # Formato della risposta di Gemini (modulo gemini)
 # riquadro = [ymin, xmin, ymax, xmax] in scala 0-1000, come lo restituisce
 # Gemini. Si converte in pixel solo quando si disegna sulla foto.
-# ---------------------------------------------------------------------------
 
 class DannoGemini(BaseModel):
     parte: Parte
@@ -67,11 +54,9 @@ class RispostaGemini(BaseModel):
     danni: list[DannoGemini]
 
 
-# ---------------------------------------------------------------------------
 # Classe Danno (diagramma delle classi)
 # La crea il modulo gemini a partire da un DannoGemini.
 # I metodi li implementa il modulo preventivo.
-# ---------------------------------------------------------------------------
 
 class Danno(BaseModel):
     parte: Parte
@@ -92,7 +77,7 @@ class Danno(BaseModel):
         """Crea un Danno a partire da un danno restituito da Gemini."""
         return cls(**d.model_dump())
 
-    # --- Metodi da implementare: modulo preventivo (Alessandro) ---
+    # metodi del modulo preventivo
 
     def calcolaCosto(self, tariffaOraria: float) -> float:
         """C = R + H x T, con R = 0 se la gravita' non e' grave."""

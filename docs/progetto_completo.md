@@ -1,8 +1,7 @@
 # CarrozzerIA – documento di riferimento completo
 
 Aggiornato al 16 dicembre 2026. Questo documento raccoglie tutto ciò che il gruppo ha deciso e consegnato.
-Le regole operative per lo sviluppo sono in `CLAUDE.md` e in `.claude/rules/`; qui ci sono i dettagli da consultare
-quando servono.
+Qui ci sono i dettagli da consultare quando servono.
 
 ## 1. Contesto
 
@@ -209,7 +208,7 @@ Il codice deve restare coerente con questi diagrammi: se qualcosa deve cambiare,
   gruppo non ne ha uno. Le annotazioni le controllano i membri del gruppo; nella relazione va corretto.
 - **"Il modello" nei requisiti RS-16 e RS-27–30**: si intende "il sistema". Il confronto con i casi simili lo fa
   l'app, non Gemini.
-- **Valutazione**: solo lo stretto necessario (vedi `.claude/rules/valutazione.md`).
+- **Valutazione**: solo lo stretto necessario.
 - **Gemini**: livello a pagamento, modello `gemini-3.5-flash`; prezzi consultati il 25/11/2026: 1,50 dollari per
   milione di token in ingresso, 9,00 in uscita; circa 0,03 dollari per analisi.
 

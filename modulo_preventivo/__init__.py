@@ -1,1 +1,1 @@
-"""Cartella del modulo_preventivo. Vedi .claude/rules/ per le istruzioni."""
+"""Modulo preventivo: listino, tempario e archivio dei casi."""

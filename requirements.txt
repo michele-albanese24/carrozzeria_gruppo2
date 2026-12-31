@@ -8,6 +8,5 @@ pillow
 python-dotenv
 pandas
 scikit-learn
-# Componente per disegnare i rettangoli sulla foto: lo sceglie il modulo foto
-# (vedi .claude/rules/modulo-foto.md) e lo aggiunge qui con la versione.
+# Componente per disegnare i rettangoli sulla foto (modulo foto)
 streamlit-drawable-canvas==0.13.0

@@ -1,1 +1,1 @@
-"""Cartella del modulo_gemini. Vedi .claude/rules/ per le istruzioni."""
+"""Modulo Gemini: analisi dei danni e risultati."""

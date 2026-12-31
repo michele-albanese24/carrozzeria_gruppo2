@@ -1,1 +1,1 @@
-"""Cartella del modulo_foto. Vedi .claude/rules/ per le istruzioni."""
+"""Modulo foto: caricamento delle foto e copertura della targa."""
